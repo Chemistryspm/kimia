@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota Interaktif: Kadar Tindak Balas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background-color: #f3e8ff;
+        }
+        .main-content, .aplikasi-content, .struktur-content, .quiz-selection, .quiz-container, .results-container {
+            display: none;
+        }
+        .active-view {
+            display: block;
+        }
+        .active-link {
+            color: #6d28d9; /* purple-700 */
+            border-bottom-color: #6d28d9;
+        }
+        .inactive-link {
+            color: #8b5cf6; /* purple-500 */
+            border-bottom-color: transparent;
+        }
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .option-btn:hover {
+            transform: translateY(-2px);
+        }
+        .option-btn.correct {
+            background-color: #34d399; /* Emerald 400 */
+            color: white;
+            border-color: #10b981; /* Emerald 500 */
+        }
+        .option-btn.incorrect {
+            background-color: #f87171; /* Red 400 */
+            color: white;
+            border-color: #ef4444; /* Red 500 */
+        }
+        .disabled {
+            pointer-events: none;
+            opacity: 0.9;
+        }
+        .answer-content {
+            display: none;
+        }
+    </style>
+</head>
+<body class="gradient-bg text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl relative">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 data-key="main_title" class="text-4xl md:text-5xl font-bold text-purple-800">Kadar Tindak Balas</h1>
+            <p data-key="main_subtitle" class="text-purple-600 mt-2">Nota Interaktif Kimia KSSM SPM</p>
+        </header>
+
+        <!-- Language Toggle -->
+        <button id="lang-toggle" class="absolute top-4 right-4 bg-purple-600 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-purple-700 transition-transform transform hover:scale-105 z-20">English</button>
+
+        <!-- Navigation -->
+        <nav class="bg-white/70 backdrop-blur-md rounded-xl shadow-md p-4 mb-8 sticky top-4 z-10">
+            <ul class="flex justify-center flex-wrap gap-x-4 md:gap-x-6">
+                <li><a href="#" id="nav-nota" data-key="nav_notes" class="nav-link font-semibold pb-1 border-b-2 transition-all duration-300">Nota</a></li>
+                <li><a href="#" id="nav-aplikasi" data-key="nav_applications" class="nav-link font-semibold pb-1 border-b-2 transition-all duration-300">Aplikasi Harian</a></li>
+                <li><a href="#" id="nav-struktur" data-key="nav_structured" class="nav-link font-semibold pb-1 border-b-2 transition-all duration-300">Soalan Struktur</a></li>
+                <li><a href="#" id="nav-kuiz" data-key="nav_quiz" class="nav-link font-semibold pb-1 border-b-2 transition-all duration-300">Kuiz</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content: Notes -->
+        <main id="main-content" class="main-content bg-white rounded-xl shadow-lg p-6 md:p-8 space-y-8">
+            <!-- Note content from previous steps goes here... -->
+            <!-- 1. Definisi Kadar Tindak Balas -->
+            <section>
+                <h2 class="flex items-center text-2xl font-bold text-purple-700 mb-4">
+                    <i data-lucide="timer" class="w-7 h-7 mr-3 text-purple-500"></i>
+                    <span data-key="title_definition">1. Definisi Kadar Tindak Balas</span>
+                </h2>
+                <p data-key="p_definition" class="mb-4">Kadar tindak balas ialah sukatan <strong class="text-purple-800">perubahan kuantiti bahan tindak balas atau hasil tindak balas per unit masa.</strong></p>
+                
+                <div class="mt-6">
+                    <h3 data-key="subtitle_determining_rate" class="font-semibold text-purple-800 text-lg mb-3">Menentukan Kadar Tindak Balas</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <h4 data-key="term_average_rate" class="font-bold text-purple-900">Kadar Tindak Balas Purata</h4>
+                            <p data-key="desc_average_rate" class="text-sm mt-1">Perubahan jumlah kuantiti bahan atau hasil dalam satu tempoh masa tertentu.</p>
+                            <div class="mt-2 p-2 bg-white rounded text-sm font-mono text-center" data-key="formula_average_rate">Kadar = Perubahan Kuantiti / Masa Diambil</div>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <h4 data-key="term_instantaneous_rate" class="font-bold text-purple-900">Kadar Tindak Balas Pada Masa Tertentu</h4>
+                            <p data-key="desc_instantaneous_rate" class="text-sm mt-1">Kadar tindak balas pada satu ketika yang spesifik. Ditentukan dengan melukis tangen pada lengkung graf pada masa tersebut dan mengira kecerunan tangen.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 mt-6">
+                    <div class="bg-purple-50 rounded-lg p-4">
+                        <h3 data-key="term_fast_reaction" class="font-semibold text-purple-800">Tindak Balas Cepat</h3>
+                        <p data-key="desc_fast_reaction" class="text-sm">Masa tindak balas singkat, kadar tindak balas tinggi.</p>
+                        <ul class="list-disc list-inside mt-2 text-sm space-y-1">
+                            <li data-key="example_fast1">Pembakaran pita magnesium</li>
+                            <li data-key="example_fast2">Tindak balas pemendakan (cth: Argentum klorida)</li>
+                            <li data-key="example_fast3">Tindak balas peneutralan asid dan alkali kuat</li>
+                        </ul>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-4">
+                        <h3 data-key="term_slow_reaction" class="font-semibold text-purple-800">Tindak Balas Perlahan</h3>
+                        <p data-key="desc_slow_reaction" class="text-sm">Masa tindak balas panjang, kadar tindak balas rendah.</p>
+                        <ul class="list-disc list-inside mt-2 text-sm space-y-1">
+                            <li data-key="example_slow1">Pengaratan besi</li>
+                            <li data-key="example_slow2">Proses fotosintesis</li>
+                            <li data-key="example_slow3">Penapaian glukosa</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Mengukur Kadar Tindak Balas -->
+            <section>
+                <h2 class="flex items-center text-2xl font-bold text-purple-700 mb-4">
+                     <i data-lucide="beaker" class="w-7 h-7 mr-3 text-purple-500"></i>
+                    <span data-key="title_measurable_changes">2. Perubahan yang Boleh Diukur</span>
+                </h2>
+                <p data-key="p_measurable_changes">Kadar tindak balas boleh ditentukan dengan mengukur sebarang perubahan fizikal yang boleh diperhatikan dan diukur terhadap masa.</p>
+                <ul class="list-none mt-4 space-y-4">
+                    <li class="flex items-start p-3 bg-purple-50 rounded-lg"><i data-lucide="arrow-up-circle" class="w-6 h-6 mr-4 text-green-500 mt-1 flex-shrink-0"></i><div data-key="desc_gas_volume"><strong class="text-purple-800">Pertambahan Isipadu Gas:</strong> Untuk tindak balas yang membebaskan gas (cth: CaCO₃ + 2HCl ⟶ CaCl₂ + H₂O + CO₂). Gas dikumpul dalam buret atau picagari gas dan isipadunya direkodkan pada sela masa yang tetap.</div></li>
+                    <li class="flex items-start p-3 bg-purple-50 rounded-lg"><i data-lucide="arrow-down-circle" class="w-6 h-6 mr-4 text-red-500 mt-1 flex-shrink-0"></i><div data-key="desc_mass_loss"><strong class="text-purple-800">Pengurangan Jisim Bahan Tindak Balas:</strong> Sesuai untuk tindak balas yang membebaskan gas dalam sistem terbuka (kelalang kon di atas neraca elektronik). Jisim kelalang dan kandungannya akan berkurang kerana gas terbebas.</div></li>
+                    <li class="flex items-start p-3 bg-purple-50 rounded-lg"><i data-lucide="eye" class="w-6 h-6 mr-4 text-blue-500 mt-1 flex-shrink-0"></i><div data-key="desc_precipitate"><strong class="text-purple-800">Pembentukan Mendakan:</strong> Untuk tindak balas yang menghasilkan pepejal tidak larut (cth: Na₂S₂O₃ + H₂SO₄ ⟶ Na₂SO₄ + H₂O + SO₂ + S). Masa yang diambil untuk mendakan sulfur menghalang penglihatan tanda 'X' di bawah kelalang direkodkan. Kadar tindak balas adalah berkadar songsang dengan masa (1/masa).</div></li>
+                </ul>
+            </section>
+            
+            <!-- 3. Teori Perlanggaran -->
+            <section>
+                <h2 class="flex items-center text-2xl font-bold text-purple-700 mb-4">
+                    <i data-lucide="zap" class="w-7 h-7 mr-3 text-purple-500"></i>
+                    <span data-key="title_collision_theory">3. Teori Perlanggaran</span>
+                </h2>
+                <p data-key="p_collision_theory_1">Teori ini menerangkan bagaimana tindak balas berlaku pada tahap zarah. Ia menyatakan bahawa zarah-zarah bahan tindak balas sentiasa bergerak dan berlanggar antara satu sama lain.</p>
+                <div class="mt-4 p-4 bg-purple-100 border-l-4 border-purple-500 rounded-r-lg">
+                    <p data-key="term_effective_collision" class="font-semibold text-purple-900">Perlanggaran Berkesan</p>
+                    <p data-key="desc_effective_collision" class="text-sm">Hanya perlanggaran yang berkesan akan membawa kepada pembentukan hasil. Untuk satu perlanggaran menjadi berkesan, dua syarat mesti dipenuhi:</p>
+                </div>
+                <ul class="list-none mt-4 space-y-3">
+                    <li class="flex items-start"><i data-lucide="check-circle-2" class="w-5 h-5 mr-3 text-purple-500 mt-1 flex-shrink-0"></i><span data-key="condition_energy"><strong class="text-purple-800">Tenaga Mencukupi:</strong> Zarah-zarah yang berlanggar mesti mempunyai tenaga kinetik yang sama atau lebih daripada <strong class="text-purple-800">tenaga pengaktifan (Ea)</strong>. Tenaga pengaktifan ialah tenaga minimum yang diperlukan untuk memulakan tindak balas.</span></li>
+                    <li class="flex items-start"><i data-lucide="check-circle-2" class="w-5 h-5 mr-3 text-purple-500 mt-1 flex-shrink-0"></i><span data-key="condition_orientation"><strong class="text-purple-800">Orientasi Betul:</strong> Zarah-zarah mesti berlanggar pada orientasi atau arah yang betul supaya ikatan kimia lama dapat dipecahkan dan ikatan kimia baharu dapat dibentuk.</span></li>
+                </ul>
+                <p data-key="p_collision_theory_2" class="mt-4">Kadar tindak balas bergantung pada <strong class="text-purple-800">frekuensi perlanggaran berkesan</strong>. Semakin tinggi frekuensi perlanggaran berkesan, semakin tinggi kadar tindak balas.</p>
+            </section>
+
+            <!-- 4. Faktor-faktor Mempengaruhi Kadar Tindak Balas -->
+            <section>
+                <h2 class="flex items-center text-2xl font-bold text-purple-700 mb-4">
+                    <i data-lucide="sliders-horizontal" class="w-7 h-7 mr-3 text-purple-500"></i>
+                    <span data-key="title_factors">4. Faktor-faktor Mempengaruhi Kadar Tindak Balas</span>
+                </h2>
+                <div class="space-y-8">
+                    <!-- Saiz Bahan Tindak Balas -->
+                    <div class="bg-purple-50 rounded-lg p-5">
+                        <h3 class="font-semibold text-purple-800 flex items-center mb-3 text-lg"><i data-lucide="ruler" class="w-6 h-6 mr-3"></i><span data-key="factor_size">Saiz Bahan Tindak Balas (Pepejal)</span></h3>
+                        <p data-key="relation_size" class="text-sm mb-4"><strong class="text-purple-900">Hubungan:</strong> Semakin kecil saiz bahan tindak balas, semakin besar jumlah luas permukaan, maka semakin tinggi kadar tindak balas.</p>
+                        <div class="bg-white p-4 rounded-md shadow-sm">
+                            <h4 data-key="subtitle_example" class="font-bold text-purple-800">Contoh Amali:</h4>
+                            <p data-key="example_size" class="text-sm mt-2">Tindak balas antara jisim kalsium karbonat (cipan marmar) yang sama dengan asid hidroklorik berlebihan.</p>
+                            <ul class="list-disc list-inside text-sm mt-2 space-y-1">
+                                <li data-key="example_size_set_a"><strong>Set A:</strong> Menggunakan ketulan marmar.</li>
+                                <li data-key="example_size_set_b"><strong>Set B:</strong> Menggunakan serbuk marmar.</li>
+                                <li data-key="example_size_observation"><strong>Pemerhatian:</strong> Pembuakan gas lebih cergas dan tindak balas tamat lebih cepat dalam Set B.</li>
+                                <li data-key="example_size_explanation"><strong>Penerangan:</strong> Serbuk marmar mempunyai jumlah luas permukaan yang lebih besar berbanding ketulan marmar. Ini mendedahkan lebih banyak zarah CaCO₃ untuk berlanggar dengan ion H⁺ dari asid. Frekuensi perlanggaran meningkat, menyebabkan frekuensi perlanggaran berkesan turut meningkat.</li>
+                            </ul>
+                            <h4 data-key="subtitle_graph" class="font-bold text-purple-800 mt-4">Analisis Graf:</h4>
+                             <p data-key="graph_size_title" class="text-sm mt-2">Graf isipadu gas CO₂ melawan masa:</p>
+                            <ul class="list-disc list-inside text-sm mt-2 space-y-1">
+                                <li data-key="graph_size_1">Kedua-dua lengkung bermula dari asalan dan menjadi mendatar pada isipadu maksimum yang sama (kerana jisim CaCO₃ adalah sama).</li>
+                                <li data-key="graph_size_2">Lengkung untuk serbuk marmar lebih curam, menunjukkan kadar tindak balas awal yang lebih tinggi.</li>
+                                <li data-key="graph_size_3">Lengkung untuk serbuk marmar mencapai isipadu maksimum dalam masa yang lebih singkat.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Kepekatan -->
+                     <div class="bg-purple-50 rounded-lg p-5">
+                        <h3 class="font-semibold text-purple-800 flex items-center mb-3 text-lg"><i data-lucide="flask-conical" class="w-6 h-6 mr-3"></i><span data-key="factor_concentration">Kepekatan (Larutan)</span></h3>
+                        <p data-key="relation_concentration" class="text-sm mb-4"><strong class="text-purple-900">Hubungan:</strong> Semakin tinggi kepekatan bahan tindak balas, semakin tinggi kadar tindak balas.</p>
+                         <div class="bg-white p-4 rounded-md shadow-sm">
+                            <h4 data-key="subtitle_example_2" class="font-bold text-purple-800">Contoh Amali:</h4>
+                            <p data-key="example_concentration" class="text-sm mt-2">Tindak balas antara larutan natrium tiosulfat dengan asid sulfurik.</p>
+                            <ul class="list-disc list-inside text-sm mt-2 space-y-1">
+                                <li data-key="example_concentration_set_a"><strong>Set A:</strong> Menggunakan larutan natrium tiosulfat berkepekatan rendah.</li>
+                                <li data-key="example_concentration_set_b"><strong>Set B:</strong> Menggunakan larutan natrium tiosulfat berkepekatan tinggi.</li>
+                                <li data-key="example_concentration_observation"><strong>Pemerhatian:</strong> Mendakan kuning sulfur terbentuk lebih cepat dalam Set B, menyebabkan tanda 'X' di bawah kelalang hilang lebih pantas.</li>
+                                <li data-key="example_concentration_explanation"><strong>Penerangan:</strong> Larutan berkepekatan tinggi mempunyai lebih banyak ion tiosulfat (S₂O₃²⁻) per unit isipadu. Ini meningkatkan frekuensi perlanggaran antara ion S₂O₃²⁻ dan ion H⁺. Frekuensi perlanggaran berkesan meningkat, maka kadar tindak balas bertambah.</li>
+                            </ul>
+                            <h4 data-key="subtitle_graph_2" class="font-bold text-purple-800 mt-4">Analisis Graf:</h4>
+                            <p data-key="graph_concentration_title" class="text-sm mt-2">Graf kadar tindak balas (1/masa) melawan kepekatan natrium tiosulfat:</p>
+                            <ul class="list-disc list-inside text-sm mt-2 space-y-1">
+                                <li data-key="graph_concentration_1">Satu garis lurus yang melalui asalan akan diperolehi.</li>
+                                <li data-key="graph_concentration_2">Ini menunjukkan bahawa kadar tindak balas adalah berkadar terus dengan kepekatan larutan natrium tiosulfat.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Suhu -->
+                    <div class="bg-purple-50 rounded-lg p-5">
+                        <h3 class="font-semibold text-purple-800 flex items-center mb-3 text-lg"><i data-lucide="thermometer" class="w-6 h-6 mr-3"></i><span data-key="factor_temperature">Suhu</span></h3>
+                        <p data-key="relation_temperature" class="text-sm mb-4"><strong class="text-purple-900">Hubungan:</strong> Semakin tinggi suhu, semakin tinggi kadar tindak balas.</p>
+                         <div class="bg-white p-4 rounded-md shadow-sm">
+                            <h4 data-key="subtitle_example_3" class="font-bold text-purple-800">Contoh Amali:</h4>
+                            <p data-key="example_temperature" class="text-sm mt-2">Tindak balas yang sama (natrium tiosulfat + asid sulfurik) dijalankan pada suhu berbeza.</p>
+                             <ul class="list-disc list-inside text-sm mt-2 space-y-1">
+                                <li data-key="example_temperature_set_a"><strong>Set A:</strong> Dijalankan pada suhu bilik (cth: 30 °C).</li>
+                                <li data-key="example_temperature_set_b"><strong>Set B:</strong> Dijalankan pada suhu lebih tinggi (cth: 50 °C).</li>
+                                <li data-key="example_temperature_observation"><strong>Pemerhatian:</strong> Mendakan kuning sulfur terbentuk lebih cepat pada suhu yang lebih tinggi.</li>
+                                <li data-key="example_temperature_explanation"><strong>Penerangan:</strong> Apabila suhu meningkat, zarah-zarah (ion) memperoleh tenaga kinetik yang lebih tinggi dan bergerak lebih laju. Ini membawa kepada dua kesan: (1) Frekuensi perlanggaran meningkat. (2) Lebih penting, lebih banyak zarah yang berlanggar mempunyai tenaga yang sama atau melebihi tenaga pengaktifan. Kedua-dua faktor ini meningkatkan frekuensi perlanggaran berkesan dengan ketara.</li>
+                            </ul>
+                            <h4 data-key="subtitle_graph_3" class="font-bold text-purple-800 mt-4">Analisis Graf:</h4>
+                            <p data-key="graph_temperature_title" class="text-sm mt-2">Graf isipadu gas melawan masa (untuk tindak balas yang membebaskan gas):</p>
+                            <ul class="list-disc list-inside text-sm mt-2 space-y-1">
+                                <li data-key="graph_temperature_1">Lengkung untuk tindak balas pada suhu tinggi lebih curam, menunjukkan kadar tindak balas awal yang lebih tinggi.</li>
+                                <li data-key="graph_temperature_2">Lengkung pada suhu tinggi mencapai isipadu maksimum dalam masa yang lebih singkat.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Tekanan -->
+                     <div class="bg-purple-50 rounded-lg p-5">
+                        <h3 class="font-semibold text-purple-800 flex items-center mb-3 text-lg"><i data-lucide="gauge" class="w-6 h-6 mr-3"></i><span data-key="factor_pressure">Tekanan (Gas)</span></h3>
+                        <p data-key="relation_pressure" class="text-sm mb-4"><strong class="text-purple-900">Hubungan:</strong> Semakin tinggi tekanan gas, semakin tinggi kadar tindak balas.</p>
+                        <div class="bg-white p-4 rounded-md shadow-sm">
+                            <h4 data-key="subtitle_example_4" class="font-bold text-purple-800">Contoh Amali Industri:</h4>
+                            <p data-key="example_pressure" class="text-sm mt-2">Proses Haber, iaitu sintesis ammonia daripada gas nitrogen dan hidrogen (N₂(g) + 3H₂(g) ⇌ 2NH₃(g)).</p>
+                             <ul class="list-disc list-inside text-sm mt-2 space-y-1">
+                                <li data-key="example_pressure_1">Proses ini dijalankan pada tekanan yang sangat tinggi (cth: 200 atmosfera).</li>
+                                <li data-key="example_pressure_explanation"><strong>Penerangan:</strong> Pada tekanan tinggi, isipadu dikurangkan, menyebabkan zarah-zarah gas nitrogen dan hidrogen menjadi lebih rapat. Bilangan zarah per unit isipadu bertambah. Ini meningkatkan frekuensi perlanggaran antara zarah gas, lalu meningkatkan frekuensi perlanggaran berkesan dan kadar penghasilan ammonia.</li>
+                            </ul>
+                            <h4 data-key="subtitle_graph_4" class="font-bold text-purple-800 mt-4">Analisis Graf:</h4>
+                            <p data-key="graph_pressure_title" class="text-sm mt-2">Graf peratusan hasil ammonia melawan masa:</p>
+                             <ul class="list-disc list-inside text-sm mt-2 space-y-1">
+                                <li data-key="graph_pressure_1">Lengkung untuk tindak balas pada tekanan tinggi adalah lebih curam berbanding pada tekanan rendah.</li>
+                                 <li data-key="graph_pressure_2">Ini menunjukkan ammonia dihasilkan pada kadar yang lebih pantas pada tekanan tinggi.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Mangkin -->
+                    <div class="bg-purple-50 rounded-lg p-5">
+                        <h3 class="font-semibold text-purple-800 flex items-center mb-3 text-lg"><i data-lucide="atom" class="w-6 h-6 mr-3"></i><span data-key="factor_catalyst">Kehadiran Mangkin</span></h3>
+                        <p data-key="relation_catalyst" class="text-sm mb-4"><strong class="text-purple-900">Hubungan:</strong> Kehadiran mangkin positif meningkatkan kadar tindak balas.</p>
+                        <div class="bg-white p-4 rounded-md shadow-sm">
+                            <h4 data-key="subtitle_example_5" class="font-bold text-purple-800">Contoh Amali:</h4>
+                            <p data-key="example_catalyst" class="text-sm mt-2">Penguraian larutan hidrogen peroksida (H₂O₂).</p>
+                             <ul class="list-disc list-inside text-sm mt-2 space-y-1">
+                                <li data-key="example_catalyst_set_a"><strong>Set A:</strong> Hidrogen peroksida sahaja (penguraian sangat perlahan).</li>
+                                <li data-key="example_catalyst_set_b"><strong>Set B:</strong> Hidrogen peroksida ditambah dengan sedikit serbuk mangan(IV) oksida, MnO₂ (bertindak sebagai mangkin).</li>
+                                <li data-key="example_catalyst_observation"><strong>Pemerhatian:</strong> Pembuakan gas oksigen yang sangat cergas berlaku dalam Set B.</li>
+                                <li data-key="example_catalyst_explanation"><strong>Penerangan:</strong> Mangkin MnO₂ menyediakan satu laluan tindak balas alternatif dengan tenaga pengaktifan (Ea) yang lebih rendah. Dengan Ea yang lebih rendah, lebih banyak zarah H₂O₂ yang berlanggar mempunyai tenaga yang cukup untuk terurai. Ini meningkatkan frekuensi perlanggaran berkesan, maka kadar penguraian meningkat dengan mendadak.</li>
+                            </ul>
+                            <h4 data-key="subtitle_graph_5" class="font-bold text-purple-800 mt-4">Analisis Graf:</h4>
+                            <p data-key="graph_catalyst_title" class="text-sm mt-2">Gambar rajah profil tenaga:</p>
+                             <ul class="list-disc list-inside text-sm mt-2 space-y-1">
+                                <li data-key="graph_catalyst_1">Laluan bertindak balas dengan mangkin menunjukkan 'lengkung' tenaga pengaktifan (Ea') yang lebih rendah berbanding laluan tanpa mangkin (Ea).</li>
+                                <li data-key="graph_catalyst_2">Tenaga bahan tindak balas dan hasil tindak balas adalah sama bagi kedua-dua laluan, bermakna mangkin tidak mengubah haba tindak balas (ΔH).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Embedded Video -->
+                <div class="mt-8">
+                    <h3 class="font-semibold text-purple-800 text-lg mb-4" data-key="video_title">Video Rujukan Tambahan</h3>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg mb-4">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/VTnxe7fSJIY?si=NwMs-dJ7gragFj_R" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/Bi_qrkZniEY?si=-1EyGD5_3PxUAxre" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Daily Applications Content -->
+        <section id="aplikasi-content" class="aplikasi-content bg-white rounded-xl shadow-lg p-6 md:p-8 space-y-8">
+            <h2 class="flex items-center text-2xl font-bold text-purple-700 mb-4">
+                <i data-lucide="lightbulb" class="w-7 h-7 mr-3 text-purple-500"></i>
+                <span data-key="title_applications">Aplikasi Harian Kadar Tindak Balas</span>
+            </h2>
+            <div class="space-y-6">
+                <div class="bg-purple-50 rounded-lg p-5">
+                    <h3 class="font-semibold text-purple-800 flex items-center mb-2 text-lg"><i data-lucide="chef-hat" class="w-6 h-6 mr-3"></i><span data-key="app_cooking">Memasak Makanan</span></h3>
+                    <div class="my-4 rounded-lg overflow-hidden shadow-md">
+                        <img src="https://placehold.co/600x400/ede9fe/6d28d9?text=Memasak+di+Dapur" alt="Makanan sedang dimasak" class="w-full h-auto object-cover">
+                    </div>
+                    <p data-key="app_cooking_desc" class="text-sm">Makanan masak lebih cepat pada suhu yang tinggi kerana haba meningkatkan tenaga kinetik zarah makanan, mempercepatkan tindak balas kimia seperti penguraian protein. Menggunakan kepingan makanan yang lebih kecil (meningkatkan jumlah luas permukaan) juga mempercepatkan masakan.</p>
+                </div>
+                <div class="bg-purple-50 rounded-lg p-5">
+                    <h3 class="font-semibold text-purple-800 flex items-center mb-2 text-lg"><i data-lucide="zap" class="w-6 h-6 mr-3"></i><span data-key="app_pressure_cooker">Periuk Tekanan</span></h3>
+                    <div class="my-4 rounded-lg overflow-hidden shadow-md">
+                        <img src="https://placehold.co/600x400/ede9fe/6d28d9?text=Periuk+Tekanan" alt="Periuk Tekanan Moden" class="w-full h-auto object-cover">
+                    </div>
+                    <p data-key="app_pressure_cooker_desc" class="text-sm">Periuk tekanan memasak makanan lebih cepat kerana tekanan tinggi di dalamnya meningkatkan takat didih air (melebihi 100°C). Gabungan suhu yang lebih tinggi dan tekanan tinggi meningkatkan kadar tindak balas masakan secara mendadak.</p>
+                </div>
+                <div class="bg-purple-50 rounded-lg p-5">
+                    <h3 class="font-semibold text-purple-800 flex items-center mb-2 text-lg"><i data-lucide="snowflake" class="w-6 h-6 mr-3"></i><span data-key="app_refrigerator">Peti Sejuk</span></h3>
+                    <div class="my-4 rounded-lg overflow-hidden shadow-md">
+                        <img src="https://placehold.co/600x400/ede9fe/6d28d9?text=Peti+Sejuk" alt="Makanan segar di dalam peti sejuk" class="w-full h-auto object-cover">
+                    </div>
+                    <p data-key="app_refrigerator_desc" class="text-sm">Penyimpanan makanan pada suhu rendah di dalam peti sejuk melambatkan proses pereputan. Suhu rendah mengurangkan tenaga kinetik zarah dan aktiviti enzim oleh mikroorganisma, jadi kadar tindak balas yang merosakkan makanan menjadi sangat perlahan.</p>
+                </div>
+                 <div class="bg-purple-50 rounded-lg p-5">
+                    <h3 class="font-semibold text-purple-800 flex items-center mb-2 text-lg"><i data-lucide="car" class="w-6 h-6 mr-3"></i><span data-key="app_catalytic_converter">Pengubah Bermangkin dalam Kereta</span></h3>
+                    <div class="my-4 rounded-lg overflow-hidden shadow-md">
+                        <img src="https://placehold.co/600x400/ede9fe/6d28d9?text=Pengubah+Bermangkin" alt="Keratan rentas pengubah bermangkin kereta" class="w-full h-auto object-cover">
+                    </div>
+                    <p data-key="app_catalytic_converter_desc" class="text-sm">Ekzos kenderaan mengandungi pengubah bermangkin yang menggunakan logam seperti Platinum dan Rhodium sebagai mangkin. Mangkin ini mempercepatkan penukaran gas berbahaya (karbon monoksida, nitrogen monoksida) kepada gas yang kurang berbahaya (karbon dioksida, nitrogen) sebelum dibebaskan ke udara.</p>
+                </div>
+                 <div class="bg-purple-50 rounded-lg p-5">
+                    <h3 class="font-semibold text-purple-800 flex items-center mb-2 text-lg"><i data-lucide="factory" class="w-6 h-6 mr-3"></i><span data-key="app_industrial_processes">Proses Industri</span></h3>
+                    <div class="my-4 rounded-lg overflow-hidden shadow-md">
+                        <img src="https://placehold.co/600x400/ede9fe/6d28d9?text=Proses+Industri" alt="Loji industri kimia" class="w-full h-auto object-cover">
+                    </div>
+                    <p data-key="app_industrial_processes_desc" class="text-sm">Banyak proses industri menggunakan prinsip kadar tindak balas untuk memaksimumkan hasil. Contohnya, <strong>Proses Haber</strong> (penghasilan ammonia) dan <strong>Proses Sentuh</strong> (penghasilan asid sulfurik) menggunakan mangkin, suhu dan tekanan optimum untuk mendapatkan kadar pengeluaran yang tinggi dan menjimatkan kos.</p>
+                </div>
+                <div class="bg-purple-50 rounded-lg p-5">
+                    <h3 class="font-semibold text-purple-800 flex items-center mb-2 text-lg"><i data-lucide="flame" class="w-6 h-6 mr-3"></i><span data-key="app_charcoal">Pembakaran Arang</span></h3>
+                    <div class="my-4 rounded-lg overflow-hidden shadow-md">
+                        <img src="https://placehold.co/600x400/ede9fe/6d28d9?text=Pembakaran+Arang" alt="Arang membara di dalam pemanggang barbeku" class="w-full h-auto object-cover">
+                    </div>
+                    <p data-key="app_charcoal_desc" class="text-sm">Apabila menghidupkan barbeku, ketulan arang yang lebih kecil akan terbakar dan mula membara lebih cepat daripada ketulan yang besar. Ini kerana jumlah luas permukaan yang lebih besar membenarkan oksigen bertindak balas dengan lebih pantas.</p>
+                </div>
+                <div class="bg-purple-50 rounded-lg p-5">
+                    <h3 class="font-semibold text-purple-800 flex items-center mb-2 text-lg"><i data-lucide="pil" class="w-6 h-6 mr-3"></i><span data-key="app_effervescent">Tablet Larut Air (Effervescent)</span></h3>
+                    <div class="my-4 rounded-lg overflow-hidden shadow-md">
+                        <img src="https://placehold.co/600x400/ede9fe/6d28d9?text=Tablet+Berbuih" alt="Tablet larut air berbuih di dalam segelas air" class="w-full h-auto object-cover">
+                    </div>
+                    <p data-key="app_effervescent_desc" class="text-sm">Tablet ubat seperti vitamin C atau Panadol Actifast direka untuk larut dengan cepat di dalam air. Tindak balas antara asid sitrik dan natrium bikarbonat dalam tablet menghasilkan buih karbon dioksida dengan pantas, mempercepatkan ubat larut dan sedia untuk diminum.</p>
+                </div>
+                 <div class="bg-purple-50 rounded-lg p-5">
+                    <h3 class="font-semibold text-purple-800 flex items-center mb-2 text-lg"><i data-lucide="soap" class="w-6 h-6 mr-3"></i><span data-key="app_washing">Pencucian Pakaian</span></h3>
+                    <div class="my-4 rounded-lg overflow-hidden shadow-md">
+                        <img src="https://placehold.co/600x400/ede9fe/6d28d9?text=Mencuci+Pakaian" alt="Pakaian dicuci dalam mesin basuh" class="w-full h-auto object-cover">
+                    </div>
+                    <p data-key="app_washing_desc" class="text-sm">Serbuk pencuci moden sering mengandungi enzim (mangkin biologi) yang membantu menanggalkan kotoran seperti darah dan minyak. Enzim ini berfungsi paling baik pada suhu suam (sekitar 40°C), bukan air yang terlalu panas atau sejuk. Ini adalah aplikasi optimum suhu untuk kadar tindak balas.</p>
+                </div>
+                 <div class="bg-purple-50 rounded-lg p-5">
+                    <h3 class="font-semibold text-purple-800 flex items-center mb-2 text-lg"><i data-lucide="alert-triangle" class="w-6 h-6 mr-3"></i><span data-key="app_dust_explosion">Letupan Habuk</span></h3>
+                    <div class="my-4 rounded-lg overflow-hidden shadow-md">
+                        <img src="https://placehold.co/600x400/ede9fe/6d28d9?text=Amaran+Letupan+Habuk" alt="Ilustrasi amaran bahaya letupan habuk di kilang" class="w-full h-auto object-cover">
+                    </div>
+                    <p data-key="app_dust_explosion_desc" class="text-sm">Habuk yang sangat halus daripada bahan mudah terbakar seperti tepung, gula, atau habuk kayu mempunyai jumlah luas permukaan yang sangat besar. Jika terdapat percikan api, kadar tindak balas pembakaran boleh menjadi sangat pantas sehingga menyebabkan letupan yang dahsyat. Ini adalah contoh bahaya kadar tindak balas yang tidak terkawal.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Structured Questions Content -->
+        <section id="struktur-content" class="struktur-content bg-white rounded-xl shadow-lg p-6 md:p-8 space-y-8">
+             <h2 class="flex items-center text-2xl font-bold text-purple-700 mb-4">
+                <i data-lucide="file-text" class="w-7 h-7 mr-3 text-purple-500"></i>
+                <span data-key="title_structured">Soalan Struktur</span>
+            </h2>
+
+            <div class="space-y-6">
+                <!-- Question 1 -->
+                <div class="bg-purple-50 rounded-lg p-5">
+                    <p class="font-semibold mb-2" data-key="sq_title_1">Soalan 1</p>
+                    <p data-key="sq1_scenario" class="font-semibold mb-4">Satu eksperimen dijalankan untuk mengkaji kadar tindak balas antara 5g ketulan kalsium karbonat berlebihan dengan 50 cm³ asid hidroklorik 1.0 mol dm⁻³. Isipadu gas karbon dioksida yang terkumpul direkodkan setiap 30 saat. Keputusan ditunjukkan dalam jadual di bawah.</p>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-purple-700 uppercase bg-purple-100">
+                                <tr>
+                                    <th data-key="sq_table_time" scope="col" class="px-6 py-3">Masa (s)</th>
+                                    <th scope="col" class="px-6 py-3">0</th>
+                                    <th scope="col" class="px-6 py-3">30</th>
+                                    <th scope="col" class="px-6 py-3">60</th>
+                                    <th scope="col" class="px-6 py-3">90</th>
+                                    <th scope="col" class="px-6 py-3">120</th>
+                                    <th scope="col" class="px-6 py-3">150</th>
+                                    <th scope="col" class="px-6 py-3">180</th>
+                                    <th scope="col" class="px-6 py-3">210</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white border-b">
+                                    <th data-key="sq_table_volume" scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Isipadu CO₂ (cm³)</th>
+                                    <td class="px-6 py-4">0.0</td>
+                                    <td class="px-6 py-4">20.0</td>
+                                    <td class="px-6 py-4">35.0</td>
+                                    <td class="px-6 py-4">45.0</td>
+                                    <td class="px-6 py-4">52.0</td>
+                                    <td class="px-6 py-4">56.0</td>
+                                    <td class="px-6 py-4">58.0</td>
+                                    <td class="px-6 py-4">58.0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-4 space-y-3">
+                        <div>
+                            <p data-key="sq1_q_a" class="font-medium">a) Tulis persamaan kimia yang seimbang untuk tindak balas ini.</p>
+                             <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans1a" data-key="btn_show_answer">Tunjuk Jawapan</button>
+                            <div id="ans1a" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq1_ans_a">CaCO₃(p) + 2HCl(ak) → CaCl₂(ak) + H₂O(ce) + CO₂(g)</p>
+                            </div>
+                        </div>
+                         <div>
+                            <p data-key="sq1_q_b" class="font-medium">b) Hitung kadar tindak balas purata untuk 2 minit pertama.</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans1b" data-key="btn_show_answer_2">Tunjuk Jawapan</button>
+                            <div id="ans1b" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq1_ans_b_1">Pada masa = 120 s, isipadu CO₂ = 52.0 cm³.</p>
+                                <p data-key="sq1_ans_b_2">Kadar tindak balas purata = 52.0 cm³ / 120 s = 0.433 cm³/s.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p data-key="sq1_q_c" class="font-medium">c) Mengapakah kadar tindak balas lebih tinggi pada 30 saat pertama berbanding 30 saat terakhir?</p>
+                             <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans1c" data-key="btn_show_answer_3">Tunjuk Jawapan</button>
+                            <div id="ans1c" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq1_ans_c">Pada permulaan, kepekatan asid hidroklorik adalah paling tinggi. Ini menyebabkan frekuensi perlanggaran antara ion H⁺ dan zarah CaCO₃ adalah tinggi, lalu frekuensi perlanggaran berkesan juga tinggi. Apabila masa berlalu, kepekatan asid berkurangan, menyebabkan kadar tindak balas menjadi perlahan.</p>
+                            </div>
+                        </div>
+                         <div>
+                            <p data-key="sq1_q_d" class="font-medium">d) Cadangkan satu cara untuk meningkatkan kadar tindak balas dalam eksperimen ini.</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans1d" data-key="btn_show_answer_4">Tunjuk Jawapan</button>
+                            <div id="ans1d" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq1_ans_d">Menggunakan serbuk kalsium karbonat dan bukannya ketulan ATAU Meningkatkan kepekatan asid hidroklorik ATAU Meningkatkan suhu tindak balas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="bg-purple-50 rounded-lg p-5">
+                    <p class="font-semibold mb-2" data-key="sq_title_2">Soalan 2</p>
+                    <p data-key="sq2_scenario" class="font-semibold mb-4">Dua eksperimen, I dan II, dijalankan untuk menyiasat kesan kepekatan ke atas kadar tindak balas antara zink dan asid sulfurik. Graf isipadu gas hidrogen melawan masa untuk kedua-dua eksperimen ditunjukkan di bawah.</p>
+                    <p data-key="sq2_graph_placeholder" class="text-center italic text-gray-500 my-4">[Graf menunjukkan dua lengkung, I dan II. Kedua-duanya bermula dari (0,0). Lengkung I lebih curam dan tamat lebih awal pada isipadu V. Lengkung II kurang curam dan tamat kemudian pada isipadu V/2.]</p>
+                    <div class="mt-4 space-y-3">
+                        <div>
+                            <p data-key="sq2_q_a" class="font-medium">a) Eksperimen manakah yang mempunyai kadar tindak balas yang lebih tinggi? Terangkan jawapan anda berdasarkan graf.</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans2a" data-key="btn_show_answer">Tunjuk Jawapan</button>
+                            <div id="ans2a" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq2_ans_a">Eksperimen I. Kecerunan lengkung I lebih curam daripada lengkung II, menunjukkan kadar tindak balas yang lebih tinggi.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p data-key="sq2_q_b" class="font-medium">b) Bandingkan kepekatan asid sulfurik yang digunakan dalam Eksperimen I dan Eksperimen II.</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans2b" data-key="btn_show_answer_2">Tunjuk Jawapan</button>
+                            <div id="ans2b" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq2_ans_b">Kepekatan asid sulfurik dalam Eksperimen I adalah lebih tinggi daripada dalam Eksperimen II.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p data-key="sq2_q_c" class="font-medium">c) Mengapakah isipadu akhir gas yang dikumpul dalam Eksperimen II adalah separuh daripada Eksperimen I? Andaikan zink adalah berlebihan.</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans2c" data-key="btn_show_answer_3">Tunjuk Jawapan</button>
+                            <div id="ans2c" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq2_ans_c">Ini kerana bilangan mol asid sulfurik dalam Eksperimen II adalah separuh daripada Eksperimen I. Oleh kerana asid sulfurik adalah bahan tindak balas terhad, ia menghasilkan separuh daripada bilangan mol gas hidrogen.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="bg-purple-50 rounded-lg p-5">
+                    <p class="font-semibold mb-2" data-key="sq_title_3">Soalan 3</p>
+                    <p data-key="sq3_scenario" class="font-semibold mb-4">Penguraian hidrogen peroksida, H₂O₂, kepada air dan oksigen adalah sangat perlahan. Apabila sedikit serbuk mangan(IV) oksida ditambah, tindak balas menjadi sangat cepat.</p>
+                    <div class="mt-4 space-y-3">
+                        <div>
+                            <p data-key="sq3_q_a" class="font-medium">a) Apakah peranan mangan(IV) oksida dalam tindak balas ini?</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans3a" data-key="btn_show_answer">Tunjuk Jawapan</button>
+                            <div id="ans3a" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq3_ans_a">Ia bertindak sebagai mangkin.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p data-key="sq3_q_b" class="font-medium">b) Terangkan bagaimana mangan(IV) oksida meningkatkan kadar tindak balas menggunakan Teori Perlanggaran.</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans3b" data-key="btn_show_answer_2">Tunjuk Jawapan</button>
+                            <div id="ans3b" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq3_ans_b">Mangkin menyediakan laluan tindak balas alternatif dengan tenaga pengaktifan yang lebih rendah. Ini menyebabkan lebih banyak zarah H₂O₂ yang berlanggar mempunyai tenaga yang mencukupi untuk mengatasi tenaga pengaktifan yang baru dan lebih rendah. Akibatnya, frekuensi perlanggaran berkesan meningkat, dan kadar tindak balas bertambah.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p data-key="sq3_q_c" class="font-medium">c) Apakah yang akan berlaku kepada jisim mangan(IV) oksida pada akhir tindak balas?</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans3c" data-key="btn_show_answer_3">Tunjuk Jawapan</button>
+                            <div id="ans3c" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq3_ans_c">Jisimnya tidak berubah kerana mangkin tidak digunakan dalam tindak balas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Question 4 -->
+                <div class="bg-purple-50 rounded-lg p-5">
+                    <p class="font-semibold mb-2" data-key="sq_title_4">Soalan 4</p>
+                    <p data-key="sq4_scenario" class="font-semibold mb-4">Rajah di bawah menunjukkan gambar rajah profil tenaga untuk tindak balas P + Q → R.</p>
+                     <p data-key="sq4_graph_placeholder" class="text-center italic text-gray-500 my-4">[Gambar rajah profil tenaga untuk tindak balas eksotermik. Paksi-y: Tenaga. Paksi-x: Lintasan tindak balas. P+Q berada pada aras tenaga yang lebih tinggi daripada R. Terdapat dua lengkung dari P+Q ke R. Satu dengan puncak yang lebih tinggi (Ea) dan satu lagi dengan puncak yang lebih rendah (Ea').]</p>
+                    <div class="mt-4 space-y-3">
+                        <div>
+                            <p data-key="sq4_q_a" class="font-medium">a) Adakah tindak balas ini eksotermik atau endotermik? Beri sebab.</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans4a" data-key="btn_show_answer">Tunjuk Jawapan</button>
+                            <div id="ans4a" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq4_ans_a">Eksotermik. Kerana aras tenaga hasil (R) adalah lebih rendah daripada aras tenaga bahan tindak balas (P+Q), menunjukkan haba dibebaskan.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p data-key="sq4_q_b" class="font-medium">b) Apakah yang diwakili oleh Ea dan Ea'?</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans4b" data-key="btn_show_answer_2">Tunjuk Jawapan</button>
+                            <div id="ans4b" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq4_ans_b">Ea: Tenaga pengaktifan tanpa mangkin. Ea': Tenaga pengaktifan dengan mangkin.</p>
+                            </div>
+                        </div>
+                         <div>
+                            <p data-key="sq4_q_c" class="font-medium">c) Apakah kesan penggunaan mangkin terhadap nilai ΔH (haba tindak balas)?</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans4c" data-key="btn_show_answer_3">Tunjuk Jawapan</button>
+                            <div id="ans4c" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq4_ans_c">Tiada kesan. Mangkin tidak mengubah nilai ΔH.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Question 5 -->
+                <div class="bg-purple-50 rounded-lg p-5">
+                    <p class="font-semibold mb-2" data-key="sq_title_5">Soalan 5</p>
+                    <p data-key="sq5_scenario" class="font-semibold mb-4">Proses Haber digunakan untuk menghasilkan ammonia secara industri. Persamaan tindak balas adalah: N₂(g) + 3H₂(g) ⇌ 2NH₃(g). Keadaan optimum yang digunakan ialah suhu 450°C, tekanan 200 atm dan mangkin serbuk besi.</p>
+                    <div class="mt-4 space-y-3">
+                        <div>
+                            <p data-key="sq5_q_a" class="font-medium">a) Terangkan mengapa tekanan tinggi digunakan dalam proses ini dari segi kadar tindak balas.</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans5a" data-key="btn_show_answer">Tunjuk Jawapan</button>
+                            <div id="ans5a" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq5_ans_a">Tekanan tinggi meningkatkan bilangan zarah gas nitrogen dan hidrogen per unit isipadu. Ini meningkatkan frekuensi perlanggaran antara zarah, dan seterusnya meningkatkan frekuensi perlanggaran berkesan.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p data-key="sq5_q_b" class="font-medium">b) Tindak balas ke hadapan adalah eksotermik. Secara teori, suhu rendah akan menghasilkan lebih banyak ammonia. Mengapakah suhu yang agak tinggi (450°C) masih digunakan?</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans5b" data-key="btn_show_answer_2">Tunjuk Jawapan</button>
+                            <div id="ans5b" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq5_ans_b">Walaupun suhu rendah memihak kepada penghasilan hasil, ia akan menyebabkan kadar tindak balas menjadi sangat perlahan. Suhu 450°C adalah suhu kompromi yang memastikan kadar tindak balas yang munasabah cepat sambil masih menghasilkan peratusan ammonia yang berpatutan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Question 6 -->
+                <div class="bg-purple-50 rounded-lg p-5">
+                    <p class="font-semibold mb-2" data-key="sq_title_6">Soalan 6</p>
+                    <p data-key="sq6_scenario" class="font-semibold mb-4">Seorang pelajar mendapati bahawa susu menjadi masam lebih cepat jika dibiarkan di atas meja berbanding di dalam peti sejuk. Terangkan pemerhatian ini menggunakan Teori Perlanggaran.</p>
+                     <div class="mt-4 space-y-3">
+                        <div>
+                            <p data-key="sq6_q_a" class="font-medium">a) Nyatakan faktor yang sedang dikaji.</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans6a" data-key="btn_show_answer">Tunjuk Jawapan</button>
+                            <div id="ans6a" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq6_ans_a">Suhu.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p data-key="sq6_q_b" class="font-medium">b) Terangkan mengapa susu menjadi masam lebih perlahan di dalam peti sejuk.</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans6b" data-key="btn_show_answer_2">Tunjuk Jawapan</button>
+                            <div id="ans6b" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq6_ans_b_1">1. Proses susu menjadi masam adalah disebabkan oleh tindak balas kimia oleh bakteria.</p>
+                                <p data-key="sq6_ans_b_2">2. Di dalam peti sejuk, suhunya rendah. Zarah-zarah (dan enzim bakteria) mempunyai tenaga kinetik yang rendah dan bergerak perlahan.</p>
+                                <p data-key="sq6_ans_b_3">3. Ini mengurangkan frekuensi perlanggaran dan lebih penting lagi, sangat sedikit perlanggaran mempunyai tenaga yang melebihi tenaga pengaktifan.</p>
+                                <p data-key="sq6_ans_b_4">4. Oleh itu, frekuensi perlanggaran berkesan adalah rendah, dan kadar tindak balas (susu menjadi masam) adalah perlahan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Question 7 -->
+                <div class="bg-purple-50 rounded-lg p-5">
+                    <p class="font-semibold mb-2" data-key="sq_title_7">Soalan 7</p>
+                    <p data-key="sq7_scenario" class="font-semibold mb-4">Tindak balas antara asid nitrik dan kalsium karbonat boleh diwakili oleh persamaan berikut: 2HNO₃(ak) + CaCO₃(p) → Ca(NO₃)₂(ak) + H₂O(ce) + CO₂(g). Dalam satu eksperimen, jisim kelalang kon dan kandungannya direkodkan dari semasa ke semasa. Jisim awal ialah 150.0 g. Jisim akhir selepas tindak balas tamat ialah 148.9 g.</p>
+                     <div class="mt-4 space-y-3">
+                        <div>
+                            <p data-key="sq7_q_a" class="font-medium">a) Terangkan mengapa terdapat pengurangan jisim.</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans7a" data-key="btn_show_answer">Tunjuk Jawapan</button>
+                            <div id="ans7a" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq7_ans_a">Pengurangan jisim berlaku kerana gas karbon dioksida (CO₂) yang terhasil terbebas keluar dari kelalang kon yang terbuka.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p data-key="sq7_q_b" class="font-medium">b) Hitung jisim gas karbon dioksida yang terbebas.</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans7b" data-key="btn_show_answer_2">Tunjuk Jawapan</button>
+                            <div id="ans7b" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq7_ans_b">Jisim CO₂ = Jisim awal - Jisim akhir = 150.0 g - 148.9 g = 1.1 g.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p data-key="sq7_q_c" class="font-medium">c) Hitung bilangan mol gas karbon dioksida yang terhasil. [Jisim atom relatif: C=12, O=16]</p>
+                            <button class="toggle-answer-btn text-xs text-purple-600 font-semibold" data-target="ans7c" data-key="btn_show_answer_3">Tunjuk Jawapan</button>
+                            <div id="ans7c" class="answer-content mt-2 text-sm p-3 bg-green-50 border border-green-200 rounded-md">
+                                <p data-key="sq7_ans_c_1">Jisim molar CO₂ = 12 + 2(16) = 44 g/mol.</p>
+                                <p data-key="sq7_ans_c_2">Bilangan mol CO₂ = Jisim / Jisim molar = 1.1 g / 44 g/mol = 0.025 mol.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Quiz Selection -->
+        <section id="quiz-selection" class="quiz-selection text-center">
+            <h2 data-key="quiz_selection_title" class="text-3xl font-bold text-purple-700 mb-6">Pilih Kuiz</h2>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                <button id="start-quiz-1" data-key="quiz1_button" class="quiz-start-btn bg-purple-600 text-white font-bold py-4 px-8 rounded-lg shadow-lg hover:bg-purple-700 transition-transform transform hover:scale-105 w-full md:w-auto">
+                    Mula Kuiz 1: Asas
+                </button>
+                <button id="start-quiz-2" data-key="quiz2_button" class="quiz-start-btn bg-purple-800 text-white font-bold py-4 px-8 rounded-lg shadow-lg hover:bg-purple-900 transition-transform transform hover:scale-105 w-full md:w-auto">
+                    Mula Kuiz 2: Aplikasi
+                </button>
+            </div>
+        </section>
+
+        <!-- Quiz Container -->
+        <section id="quiz-container" class="quiz-container bg-white rounded-xl shadow-lg p-6 md:p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="quiz-title" class="text-2xl font-bold text-purple-700">Soalan Kuiz</h2>
+                <p id="question-counter" class="text-purple-600 font-semibold"></p>
+            </div>
+            <div class="mb-6 h-1 w-full bg-purple-100 rounded-full">
+                <div id="progress-bar" class="h-1 bg-purple-600 rounded-full transition-all duration-300"></div>
+            </div>
+            <p id="question-text" class="text-lg mb-6 min-h-[60px]"></p>
+            <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <div class="mt-8 text-right">
+                 <button id="next-btn" data-key="next_button" class="bg-purple-600 text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-purple-700 transition-transform transform hover:scale-105 hidden">Seterusnya</button>
+            </div>
+        </section>
+
+        <!-- Results Container -->
+        <section id="results-container" class="results-container text-center bg-white rounded-xl shadow-lg p-6 md:p-8">
+            <h2 data-key="results_title" class="text-3xl font-bold text-purple-700 mb-4">Keputusan Kuiz</h2>
+            <p data-key="your_score" class="text-xl mb-2">Skor Anda:</p>
+            <p id="score-text" class="text-5xl font-bold text-purple-800 mb-6"></p>
+            <p id="feedback-text" class="text-lg text-gray-700 mb-8"></p>
+            <button id="retry-btn" data-key="retry_button" class="bg-purple-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-purple-700 transition-transform transform hover:scale-105">
+                Cuba Semula
+            </button>
+        </section>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        const translations = {
+            bm: {
+                main_title: "Kadar Tindak Balas",
+                main_subtitle: "Nota Interaktif Kimia KSSM SPM",
+                nav_notes: "Nota",
+                nav_applications: "Aplikasi Harian",
+                nav_structured: "Soalan Struktur",
+                nav_quiz: "Kuiz",
+                // Section 1...
+                title_definition: "1. Definisi Kadar Tindak Balas",
+                p_definition: 'Kadar tindak balas ialah sukatan <strong class="text-purple-800">perubahan kuantiti bahan tindak balas atau hasil tindak balas per unit masa.</strong>',
+                subtitle_determining_rate: "Menentukan Kadar Tindak Balas",
+                term_average_rate: "Kadar Tindak Balas Purata",
+                desc_average_rate: "Perubahan jumlah kuantiti bahan atau hasil dalam satu tempoh masa tertentu.",
+                formula_average_rate: "Kadar = Perubahan Kuantiti / Masa Diambil",
+                term_instantaneous_rate: "Kadar Tindak Balas Pada Masa Tertentu",
+                desc_instantaneous_rate: "Kadar tindak balas pada satu ketika yang spesifik. Ditentukan dengan melukis tangen pada lengkung graf pada masa tersebut dan mengira kecerunan tangen.",
+                term_fast_reaction: "Tindak Balas Cepat",
+                desc_fast_reaction: "Masa tindak balas singkat, kadar tindak balas tinggi.",
+                example_fast1: "Pembakaran pita magnesium",
+                example_fast2: "Tindak balas pemendakan (cth: Argentum klorida)",
+                example_fast3: "Tindak balas peneutralan asid dan alkali kuat",
+                term_slow_reaction: "Tindak Balas Perlahan",
+                desc_slow_reaction: "Masa tindak balas panjang, kadar tindak balas rendah.",
+                example_slow1: "Pengaratan besi",
+                example_slow2: "Proses fotosintesis",
+                example_slow3: "Penapaian glukosa",
+                // Section 2...
+                title_measurable_changes: "2. Perubahan yang Boleh Diukur",
+                p_measurable_changes: "Kadar tindak balas boleh ditentukan dengan mengukur sebarang perubahan fizikal yang boleh diperhatikan dan diukur terhadap masa.",
+                desc_gas_volume: '<strong class="text-purple-800">Pertambahan Isipadu Gas:</strong> Untuk tindak balas yang membebaskan gas (cth: CaCO₃ + 2HCl ⟶ CaCl₂ + H₂O + CO₂). Gas dikumpul dalam buret atau picagari gas dan isipadunya direkodkan pada sela masa yang tetap.',
+                desc_mass_loss: '<strong class="text-purple-800">Pengurangan Jisim Bahan Tindak Balas:</strong> Sesuai untuk tindak balas yang membebaskan gas dalam sistem terbuka (kelalang kon di atas neraca elektronik). Jisim kelalang dan kandungannya akan berkurang kerana gas terbebas.',
+                desc_precipitate: '<strong class="text-purple-800">Pembentukan Mendakan:</strong> Untuk tindak balas yang menghasilkan pepejal tidak larut (cth: Na₂S₂O₃ + H₂SO₄ ⟶ Na₂SO₄ + H₂O + SO₂ + S). Masa yang diambil untuk mendakan sulfur menghalang penglihatan tanda \'X\' di bawah kelalang direkodkan. Kadar tindak balas adalah berkadar songsang dengan masa (1/masa).',
+                // Section 3...
+                title_collision_theory: "3. Teori Perlanggaran",
+                p_collision_theory_1: "Teori ini menerangkan bagaimana tindak balas berlaku pada tahap zarah. Ia menyatakan bahawa zarah-zarah bahan tindak balas sentiasa bergerak dan berlanggar antara satu sama lain.",
+                term_effective_collision: "Perlanggaran Berkesan",
+                desc_effective_collision: "Hanya perlanggaran yang berkesan akan membawa kepada pembentukan hasil. Untuk satu perlanggaran menjadi berkesan, dua syarat mesti dipenuhi:",
+                condition_energy: '<strong class="text-purple-800">Tenaga Mencukupi:</strong> Zarah-zarah yang berlanggar mesti mempunyai tenaga kinetik yang sama atau lebih daripada <strong class="text-purple-800">tenaga pengaktifan (Ea)</strong>. Tenaga pengaktifan ialah tenaga minimum yang diperlukan untuk memulakan tindak balas.',
+                condition_orientation: '<strong class="text-purple-800">Orientasi Betul:</strong> Zarah-zarah mesti berlanggar pada orientasi atau arah yang betul supaya ikatan kimia lama dapat dipecahkan dan ikatan kimia baharu dapat dibentuk.',
+                p_collision_theory_2: 'Kadar tindak balas bergantung pada <strong class="text-purple-800">frekuensi perlanggaran berkesan</strong>. Semakin tinggi frekuensi perlanggaran berkesan, semakin tinggi kadar tindak balas.',
+                // Section 4 - Factors...
+                title_factors: "4. Faktor-faktor Mempengaruhi Kadar Tindak Balas",
+                subtitle_example: "Contoh Amali:",
+                subtitle_example_2: "Contoh Amali:",
+                subtitle_example_3: "Contoh Amali:",
+                subtitle_example_4: "Contoh Amali Industri:",
+                subtitle_example_5: "Contoh Amali:",
+                subtitle_graph: "Analisis Graf:",
+                subtitle_graph_2: "Analisis Graf:",
+                subtitle_graph_3: "Analisis Graf:",
+                subtitle_graph_4: "Analisis Graf:",
+                subtitle_graph_5: "Analisis Graf:",
+                factor_size: "Saiz Bahan Tindak Balas (Pepejal)",
+                relation_size: '<strong class="text-purple-900">Hubungan:</strong> Semakin kecil saiz bahan tindak balas, semakin besar jumlah luas permukaan, maka semakin tinggi kadar tindak balas.',
+                example_size: "Tindak balas antara jisim kalsium karbonat (cipan marmar) yang sama dengan asid hidroklorik berlebihan.",
+                example_size_set_a: "<strong>Set A:</strong> Menggunakan ketulan marmar.",
+                example_size_set_b: "<strong>Set B:</strong> Menggunakan serbuk marmar.",
+                example_size_observation: "<strong>Pemerhatian:</strong> Pembuakan gas lebih cergas dan tindak balas tamat lebih cepat dalam Set B.",
+                example_size_explanation: "<strong>Penerangan:</strong> Serbuk marmar mempunyai jumlah luas permukaan yang lebih besar berbanding ketulan marmar. Ini mendedahkan lebih banyak zarah CaCO₃ untuk berlanggar dengan ion H⁺ dari asid. Frekuensi perlanggaran meningkat, menyebabkan frekuensi perlanggaran berkesan turut meningkat.",
+                graph_size_title: "Graf isipadu gas CO₂ melawan masa:",
+                graph_size_1: "Kedua-dua lengkung bermula dari asalan dan menjadi mendatar pada isipadu maksimum yang sama (kerana jisim CaCO₃ adalah sama).",
+                graph_size_2: "Lengkung untuk serbuk marmar lebih curam, menunjukkan kadar tindak balas awal yang lebih tinggi.",
+                graph_size_3: "Lengkung untuk serbuk marmar mencapai isipadu maksimum dalam masa yang lebih singkat.",
+                factor_concentration: "Kepekatan (Larutan)",
+                relation_concentration: '<strong class="text-purple-900">Hubungan:</strong> Semakin tinggi kepekatan bahan tindak balas, semakin tinggi kadar tindak balas.',
+                example_concentration: "Tindak balas antara larutan natrium tiosulfat dengan asid sulfurik.",
+                example_concentration_set_a: "<strong>Set A:</strong> Menggunakan larutan natrium tiosulfat berkepekatan rendah.",
+                example_concentration_set_b: "<strong>Set B:</strong> Menggunakan larutan natrium tiosulfat berkepekatan tinggi.",
+                example_concentration_observation: "<strong>Pemerhatian:</strong> Mendakan kuning sulfur terbentuk lebih cepat dalam Set B, menyebabkan tanda 'X' di bawah kelalang hilang lebih pantas.",
+                example_concentration_explanation: "<strong>Penerangan:</strong> Larutan berkepekatan tinggi mempunyai lebih banyak ion tiosulfat (S₂O₃²⁻) per unit isipadu. Ini meningkatkan frekuensi perlanggaran antara ion S₂O₃²⁻ dan ion H⁺. Frekuensi perlanggaran berkesan meningkat, maka kadar tindak balas bertambah.",
+                graph_concentration_title: "Graf kadar tindak balas (1/masa) melawan kepekatan natrium tiosulfat:",
+                graph_concentration_1: "Satu garis lurus yang melalui asalan akan diperolehi.",
+                graph_concentration_2: "Ini menunjukkan bahawa kadar tindak balas adalah berkadar terus dengan kepekatan larutan natrium tiosulfat.",
+                factor_temperature: "Suhu",
+                relation_temperature: '<strong class="text-purple-900">Hubungan:</strong> Semakin tinggi suhu, semakin tinggi kadar tindak balas.',
+                example_temperature: "Tindak balas yang sama (natrium tiosulfat + asid sulfurik) dijalankan pada suhu berbeza.",
+                example_temperature_set_a: "<strong>Set A:</strong> Dijalankan pada suhu bilik (cth: 30 °C).",
+                example_temperature_set_b: "<strong>Set B:</strong> Dijalankan pada suhu lebih tinggi (cth: 50 °C).",
+                example_temperature_observation: "<strong>Pemerhatian:</strong> Mendakan kuning sulfur terbentuk lebih cepat pada suhu yang lebih tinggi.",
+                example_temperature_explanation: "<strong>Penerangan:</strong> Apabila suhu meningkat, zarah-zarah (ion) memperoleh tenaga kinetik yang lebih tinggi dan bergerak lebih laju. Ini membawa kepada dua kesan: (1) Frekuensi perlanggaran meningkat. (2) Lebih penting, lebih banyak zarah yang berlanggar mempunyai tenaga yang sama atau melebihi tenaga pengaktifan. Kedua-dua faktor ini meningkatkan frekuensi perlanggaran berkesan dengan ketara.",
+                graph_temperature_title: "Graf isipadu gas melawan masa (untuk tindak balas yang membebaskan gas):",
+                graph_temperature_1: "Lengkung untuk tindak balas pada suhu tinggi lebih curam, menunjukkan kadar tindak balas awal yang lebih tinggi.",
+                graph_temperature_2: "Lengkung pada suhu tinggi mencapai isipadu maksimum dalam masa yang lebih singkat.",
+                factor_pressure: "Tekanan (Gas)",
+                relation_pressure: '<strong class="text-purple-900">Hubungan:</strong> Semakin tinggi tekanan gas, semakin tinggi kadar tindak balas.',
+                example_pressure: "Proses Haber, iaitu sintesis ammonia daripada gas nitrogen dan hidrogen (N₂(g) + 3H₂(g) ⇌ 2NH₃(g)).",
+                example_pressure_1: "Proses ini dijalankan pada tekanan yang sangat tinggi (cth: 200 atmosfera).",
+                example_pressure_explanation: "<strong>Penerangan:</strong> Pada tekanan tinggi, isipadu dikurangkan, menyebabkan zarah-zarah gas nitrogen dan hidrogen menjadi lebih rapat. Bilangan zarah per unit isipadu bertambah. Ini meningkatkan frekuensi perlanggaran antara zarah gas, lalu meningkatkan frekuensi perlanggaran berkesan dan kadar penghasilan ammonia.",
+                graph_pressure_title: "Graf peratusan hasil ammonia melawan masa:",
+                graph_pressure_1: "Lengkung untuk tindak balas pada tekanan tinggi adalah lebih curam berbanding pada tekanan rendah.",
+                graph_pressure_2: "Ini menunjukkan ammonia dihasilkan pada kadar yang lebih pantas pada tekanan tinggi.",
+                factor_catalyst: "Kehadiran Mangkin",
+                relation_catalyst: '<strong class="text-purple-900">Hubungan:</strong> Kehadiran mangkin positif meningkatkan kadar tindak balas.',
+                example_catalyst: "Penguraian larutan hidrogen peroksida (H₂O₂).",
+                example_catalyst_set_a: "<strong>Set A:</strong> Hidrogen peroksida sahaja (penguraian sangat perlahan).",
+                example_catalyst_set_b: "<strong>Set B:</strong> Hidrogen peroksida ditambah dengan sedikit serbuk mangan(IV) oksida, MnO₂ (bertindak sebagai mangkin).",
+                example_catalyst_observation: "<strong>Pemerhatian:</strong> Pembuakan gas oksigen yang sangat cergas berlaku dalam Set B.",
+                example_catalyst_explanation: "<strong>Penerangan:</strong> Mangkin MnO₂ menyediakan satu laluan tindak balas alternatif dengan tenaga pengaktifan (Ea) yang lebih rendah. Dengan Ea yang lebih rendah, lebih banyak zarah H₂O₂ yang berlanggar mempunyai tenaga yang cukup untuk terurai. Ini meningkatkan frekuensi perlanggaran berkesan, maka kadar penguraian meningkat dengan mendadak.",
+                graph_catalyst_title: "Gambar rajah profil tenaga:",
+                graph_catalyst_1: "Laluan bertindak balas dengan mangkin menunjukkan 'lengkung' tenaga pengaktifan (Ea') yang lebih rendah berbanding laluan tanpa mangkin (Ea).",
+                graph_catalyst_2: "Tenaga bahan tindak balas dan hasil tindak balas adalah sama bagi kedua-dua laluan, bermakna mangkin tidak mengubah haba tindak balas (ΔH).",
+                video_title: "Video Rujukan Tambahan",
+                // Applications Section
+                title_applications: "Aplikasi Harian Kadar Tindak Balas",
+                app_cooking: "Memasak Makanan",
+                app_cooking_desc: "Makanan masak lebih cepat pada suhu yang tinggi kerana haba meningkatkan tenaga kinetik zarah makanan, mempercepatkan tindak balas kimia seperti penguraian protein. Menggunakan kepingan makanan yang lebih kecil (meningkatkan jumlah luas permukaan) juga mempercepatkan masakan.",
+                app_pressure_cooker: "Periuk Tekanan",
+                app_pressure_cooker_desc: "Periuk tekanan memasak makanan lebih cepat kerana tekanan tinggi di dalamnya meningkatkan takat didih air (melebihi 100°C). Gabungan suhu yang lebih tinggi dan tekanan tinggi meningkatkan kadar tindak balas masakan secara mendadak.",
+                app_refrigerator: "Peti Sejuk",
+                app_refrigerator_desc: "Penyimpanan makanan pada suhu rendah di dalam peti sejuk melambatkan proses pereputan. Suhu rendah mengurangkan tenaga kinetik zarah dan aktiviti enzim oleh mikroorganisma, jadi kadar tindak balas yang merosakkan makanan menjadi sangat perlahan.",
+                app_catalytic_converter: "Pengubah Bermangkin dalam Kereta",
+                app_catalytic_converter_desc: "Ekzos kenderaan mengandungi pengubah bermangkin yang menggunakan logam seperti Platinum dan Rhodium sebagai mangkin. Mangkin ini mempercepatkan penukaran gas berbahaya (karbon monoksida, nitrogen monoksida) kepada gas yang kurang berbahaya (karbon dioksida, nitrogen) sebelum dibebaskan ke udara.",
+                app_industrial_processes: "Proses Industri",
+                app_industrial_processes_desc: "Banyak proses industri menggunakan prinsip kadar tindak balas untuk memaksimumkan hasil. Contohnya, <strong>Proses Haber</strong> (penghasilan ammonia) dan <strong>Proses Sentuh</strong> (penghasilan asid sulfurik) menggunakan mangkin, suhu dan tekanan optimum untuk mendapatkan kadar pengeluaran yang tinggi dan menjimatkan kos.",
+                app_charcoal: "Pembakaran Arang",
+                app_charcoal_desc: "Apabila menghidupkan barbeku, ketulan arang yang lebih kecil akan terbakar dan mula membara lebih cepat daripada ketulan yang besar. Ini kerana jumlah luas permukaan yang lebih besar membenarkan oksigen bertindak balas dengan lebih pantas.",
+                app_effervescent: "Tablet Larut Air (Effervescent)",
+                app_effervescent_desc: "Tablet ubat seperti vitamin C atau Panadol Actifast direka untuk larut dengan cepat di dalam air. Tindak balas antara asid sitrik dan natrium bikarbonat dalam tablet menghasilkan buih karbon dioksida dengan pantas, mempercepatkan ubat larut dan sedia untuk diminum.",
+                app_washing: "Pencucian Pakaian",
+                app_washing_desc: "Serbuk pencuci moden sering mengandungi enzim (mangkin biologi) yang membantu menanggalkan kotoran seperti darah dan minyak. Enzim ini berfungsi paling baik pada suhu suam (sekitar 40°C), bukan air yang terlalu panas atau sejuk. Ini adalah aplikasi optimum suhu untuk kadar tindak balas.",
+                app_dust_explosion: "Letupan Habuk",
+                app_dust_explosion_desc: "Habuk yang sangat halus daripada bahan mudah terbakar seperti tepung, gula, atau habuk kayu mempunyai jumlah luas permukaan yang sangat besar. Jika terdapat percikan api, kadar tindak balas pembakaran boleh menjadi sangat pantas sehingga menyebabkan letupan yang dahsyat. Ini adalah contoh bahaya kadar tindak balas yang tidak terkawal.",
+                // Structured Questions Section
+                title_structured: "Soalan Struktur",
+                sq_title_1: "Soalan 1",
+                sq1_scenario: "Satu eksperimen dijalankan untuk mengkaji kadar tindak balas antara 5g ketulan kalsium karbonat berlebihan dengan 50 cm³ asid hidroklorik 1.0 mol dm⁻³. Isipadu gas karbon dioksida yang terkumpul direkodkan setiap 30 saat. Keputusan ditunjukkan dalam jadual di bawah.",
+                sq_table_time: "Masa (s)",
+                sq_table_volume: "Isipadu CO₂ (cm³)",
+                sq1_q_a: "a) Tulis persamaan kimia yang seimbang untuk tindak balas ini.",
+                sq1_ans_a: "CaCO₃(p) + 2HCl(ak) → CaCl₂(ak) + H₂O(ce) + CO₂(g)",
+                sq1_q_b: "b) Hitung kadar tindak balas purata untuk 2 minit pertama.",
+                sq1_ans_b_1: "Pada masa = 120 s, isipadu CO₂ = 52.0 cm³.",
+                sq1_ans_b_2: "Kadar tindak balas purata = 52.0 cm³ / 120 s = 0.433 cm³/s.",
+                sq1_q_c: "c) Mengapakah kadar tindak balas lebih tinggi pada 30 saat pertama berbanding 30 saat terakhir?",
+                sq1_ans_c: "Pada permulaan, kepekatan asid hidroklorik adalah paling tinggi. Ini menyebabkan frekuensi perlanggaran antara ion H⁺ dan zarah CaCO₃ adalah tinggi, lalu frekuensi perlanggaran berkesan juga tinggi. Apabila masa berlalu, kepekatan asid berkurangan, menyebabkan kadar tindak balas menjadi perlahan.",
+                sq1_q_d: "d) Cadangkan satu cara untuk meningkatkan kadar tindak balas dalam eksperimen ini.",
+                sq1_ans_d: "Menggunakan serbuk kalsium karbonat dan bukannya ketulan ATAU Meningkatkan kepekatan asid hidroklorik ATAU Meningkatkan suhu tindak balas.",
+                btn_show_answer: "Tunjuk Jawapan",
+                btn_show_answer_2: "Tunjuk Jawapan",
+                btn_show_answer_3: "Tunjuk Jawapan",
+                btn_show_answer_4: "Tunjuk Jawapan",
+                btn_hide_answer: "Sembunyi Jawapan",
+
+                sq_title_2: "Soalan 2",
+                sq2_scenario: "Dua eksperimen, I dan II, dijalankan untuk menyiasat kesan kepekatan ke atas kadar tindak balas antara zink dan asid sulfurik. Graf isipadu gas hidrogen melawan masa untuk kedua-dua eksperimen ditunjukkan di bawah.",
+                sq2_graph_placeholder: "[Graf menunjukkan dua lengkung, I dan II. Kedua-duanya bermula dari (0,0). Lengkung I lebih curam dan tamat lebih awal pada isipadu V. Lengkung II kurang curam dan tamat kemudian pada isipadu V/2.]",
+                sq2_q_a: "a) Eksperimen manakah yang mempunyai kadar tindak balas yang lebih tinggi? Terangkan jawapan anda berdasarkan graf.",
+                sq2_ans_a: "Eksperimen I. Kecerunan lengkung I lebih curam daripada lengkung II, menunjukkan kadar tindak balas yang lebih tinggi.",
+                sq2_q_b: "b) Bandingkan kepekatan asid sulfurik yang digunakan dalam Eksperimen I dan Eksperimen II.",
+                sq2_ans_b: "Kepekatan asid sulfurik dalam Eksperimen I adalah lebih tinggi daripada dalam Eksperimen II.",
+                sq2_q_c: "c) Mengapakah isipadu akhir gas yang dikumpul dalam Eksperimen II adalah separuh daripada Eksperimen I? Andaikan zink adalah berlebihan.",
+                sq2_ans_c: "Ini kerana bilangan mol asid sulfurik dalam Eksperimen II adalah separuh daripada Eksperimen I. Oleh kerana asid sulfurik adalah bahan tindak balas terhad, ia menghasilkan separuh daripada bilangan mol gas hidrogen.",
+
+                sq_title_3: "Soalan 3",
+                sq3_scenario: "Penguraian hidrogen peroksida, H₂O₂, kepada air dan oksigen adalah sangat perlahan. Apabila sedikit serbuk mangan(IV) oksida ditambah, tindak balas menjadi sangat cepat.",
+                sq3_q_a: "a) Apakah peranan mangan(IV) oksida dalam tindak balas ini?",
+                sq3_ans_a: "Ia bertindak sebagai mangkin.",
+                sq3_q_b: "b) Terangkan bagaimana mangan(IV) oksida meningkatkan kadar tindak balas menggunakan Teori Perlanggaran.",
+                sq3_ans_b: "Mangkin menyediakan laluan tindak balas alternatif dengan tenaga pengaktifan yang lebih rendah. Ini menyebabkan lebih banyak zarah H₂O₂ yang berlanggar mempunyai tenaga yang mencukupi untuk mengatasi tenaga pengaktifan yang baru dan lebih rendah. Akibatnya, frekuensi perlanggaran berkesan meningkat, dan kadar tindak balas bertambah.",
+                sq3_q_c: "c) Apakah yang akan berlaku kepada jisim mangan(IV) oksida pada akhir tindak balas?",
+                sq3_ans_c: "Jisimnya tidak berubah kerana mangkin tidak digunakan dalam tindak balas.",
+
+                sq_title_4: "Soalan 4",
+                sq4_scenario: "Rajah di bawah menunjukkan gambar rajah profil tenaga untuk tindak balas P + Q → R.",
+                sq4_graph_placeholder: "[Gambar rajah profil tenaga untuk tindak balas eksotermik. Paksi-y: Tenaga. Paksi-x: Lintasan tindak balas. P+Q berada pada aras tenaga yang lebih tinggi daripada R. Terdapat dua lengkung dari P+Q ke R. Satu dengan puncak yang lebih tinggi (Ea) dan satu lagi dengan puncak yang lebih rendah (Ea').]",
+                sq4_q_a: "a) Adakah tindak balas ini eksotermik atau endotermik? Beri sebab.",
+                sq4_ans_a: "Eksotermik. Kerana aras tenaga hasil (R) adalah lebih rendah daripada aras tenaga bahan tindak balas (P+Q), menunjukkan haba dibebaskan.",
+                sq4_q_b: "b) Apakah yang diwakili oleh Ea dan Ea'?",
+                sq4_ans_b: "Ea: Tenaga pengaktifan tanpa mangkin. Ea': Tenaga pengaktifan dengan mangkin.",
+                sq4_q_c: "c) Apakah kesan penggunaan mangkin terhadap nilai ΔH (haba tindak balas)?",
+                sq4_ans_c: "Tiada kesan. Mangkin tidak mengubah nilai ΔH.",
+
+                sq_title_5: "Soalan 5",
+                sq5_scenario: "Proses Haber digunakan untuk menghasilkan ammonia secara industri. Persamaan tindak balas adalah: N₂(g) + 3H₂(g) ⇌ 2NH₃(g). Keadaan optimum yang digunakan ialah suhu 450°C, tekanan 200 atm dan mangkin serbuk besi.",
+                sq5_q_a: "a) Terangkan mengapa tekanan tinggi digunakan dalam proses ini dari segi kadar tindak balas.",
+                sq5_ans_a: "Tekanan tinggi meningkatkan bilangan zarah gas nitrogen dan hidrogen per unit isipadu. Ini meningkatkan frekuensi perlanggaran antara zarah, dan seterusnya meningkatkan frekuensi perlanggaran berkesan.",
+                sq5_q_b: "b) Tindak balas ke hadapan adalah eksotermik. Secara teori, suhu rendah akan menghasilkan lebih banyak ammonia. Mengapakah suhu yang agak tinggi (450°C) masih digunakan?",
+                sq5_ans_b: "Walaupun suhu rendah memihak kepada penghasilan hasil, ia akan menyebabkan kadar tindak balas menjadi sangat perlahan. Suhu 450°C adalah suhu kompromi yang memastikan kadar tindak balas yang munasabah cepat sambil masih menghasilkan peratusan ammonia yang berpatutan.",
+
+                sq_title_6: "Soalan 6",
+                sq6_scenario: "Seorang pelajar mendapati bahawa susu menjadi masam lebih cepat jika dibiarkan di atas meja berbanding di dalam peti sejuk. Terangkan pemerhatian ini menggunakan Teori Perlanggaran.",
+                sq6_q_a: "a) Nyatakan faktor yang sedang dikaji.",
+                sq6_ans_a: "Suhu.",
+                sq6_q_b: "b) Terangkan mengapa susu menjadi masam lebih perlahan di dalam peti sejuk.",
+                sq6_ans_b_1: "1. Proses susu menjadi masam adalah disebabkan oleh tindak balas kimia oleh bakteria.",
+                sq6_ans_b_2: "2. Di dalam peti sejuk, suhunya rendah. Zarah-zarah (dan enzim bakteria) mempunyai tenaga kinetik yang rendah dan bergerak perlahan.",
+                sq6_ans_b_3: "3. Ini mengurangkan frekuensi perlanggaran dan lebih penting lagi, sangat sedikit perlanggaran mempunyai tenaga yang melebihi tenaga pengaktifan.",
+                sq6_ans_b_4: "4. Oleh itu, frekuensi perlanggaran berkesan adalah rendah, dan kadar tindak balas (susu menjadi masam) adalah perlahan.",
+
+                sq_title_7: "Soalan 7",
+                sq7_scenario: "Tindak balas antara asid nitrik dan kalsium karbonat boleh diwakili oleh persamaan berikut: 2HNO₃(ak) + CaCO₃(p) → Ca(NO₃)₂(ak) + H₂O(ce) + CO₂(g). Dalam satu eksperimen, jisim kelalang kon dan kandungannya direkodkan dari semasa ke semasa. Jisim awal ialah 150.0 g. Jisim akhir selepas tindak balas tamat ialah 148.9 g.",
+                sq7_q_a: "a) Terangkan mengapa terdapat pengurangan jisim.",
+                sq7_ans_a: "Pengurangan jisim berlaku kerana gas karbon dioksida (CO₂) yang terhasil terbebas keluar dari kelalang kon yang terbuka.",
+                sq7_q_b: "b) Hitung jisim gas karbon dioksida yang terbebas.",
+                sq7_ans_b: "Jisim CO₂ = Jisim awal - Jisim akhir = 150.0 g - 148.9 g = 1.1 g.",
+                sq7_q_c: "c) Hitung bilangan mol gas karbon dioksida yang terhasil. [Jisim atom relatif: C=12, O=16]",
+                sq7_ans_c_1: "Jisim molar CO₂ = 12 + 2(16) = 44 g/mol.",
+                sq7_ans_c_2: "Bilangan mol CO₂ = Jisim / Jisim molar = 1.1 g / 44 g/mol = 0.025 mol.",
+
+                // Quiz UI...
+                quiz_selection_title: "Pilih Kuiz",
+                quiz1_button: "Mula Kuiz 1: Asas",
+                quiz2_button: "Mula Kuiz 2: Aplikasi",
+                next_button: "Seterusnya",
+                results_title: "Keputusan Kuiz",
+                your_score: "Skor Anda:",
+                retry_button: "Cuba Semula",
+                feedback_excellent: "Cemerlang! Pemahaman anda sangat baik.",
+                feedback_good: "Bagus! Teruskan usaha anda.",
+                feedback_average: "Boleh tahan. Ulangkaji lagi untuk lebih faham.",
+                feedback_retry: "Jangan putus asa. Cuba lagi selepas mengulangkaji nota.",
+                quiz1_title: "Kuiz 1: Asas",
+                quiz2_title: "Kuiz 2: Aplikasi",
+                question_counter_text: "Soalan",
+                quiz1: [/* Quiz data */],
+                quiz2: [/* Quiz data */]
+            },
+            en: {
+                main_title: "Rate of Reaction",
+                main_subtitle: "Interactive Chemistry KSSM SPM Notes",
+                nav_notes: "Notes",
+                nav_applications: "Daily Applications",
+                nav_structured: "Structured Questions",
+                nav_quiz: "Quiz",
+                // Section 1...
+                title_definition: "1. Definition of Rate of Reaction",
+                p_definition: 'The rate of reaction is a measure of the <strong class="text-purple-800">change in quantity of reactants or products per unit time.</strong>',
+                subtitle_determining_rate: "Determining the Rate of Reaction",
+                term_average_rate: "Average Rate of Reaction",
+                desc_average_rate: "The total change in the quantity of reactant or product over a specific period of time.",
+                formula_average_rate: "Rate = Change in Quantity / Time Taken",
+                term_instantaneous_rate: "Instantaneous Rate of Reaction",
+                desc_instantaneous_rate: "The rate of reaction at a specific moment. It is determined by drawing a tangent to the curve on a graph at that moment and calculating the gradient of the tangent.",
+                term_fast_reaction: "Fast Reactions",
+                desc_fast_reaction: "Short reaction time, high rate of reaction.",
+                example_fast1: "Combustion of magnesium ribbon",
+                example_fast2: "Precipitation reactions (e.g., Silver chloride)",
+                example_fast3: "Neutralisation of strong acids and alkalis",
+                term_slow_reaction: "Slow Reactions",
+                desc_slow_reaction: "Long reaction time, low rate of reaction.",
+                example_slow1: "Rusting of iron",
+                example_slow2: "Photosynthesis",
+                example_slow3: "Fermentation of glucose",
+                // Section 2...
+                title_measurable_changes: "2. Measurable Changes",
+                p_measurable_changes: "The rate of reaction can be determined by measuring any physical change that can be observed and measured against time.",
+                desc_gas_volume: '<strong class="text-purple-800">Increase in Gas Volume:</strong> For reactions that release gas (e.g., CaCO₃ + 2HCl ⟶ CaCl₂ + H₂O + CO₂). The gas is collected in a burette or gas syringe, and its volume is recorded at regular intervals.',
+                desc_mass_loss: '<strong class="text-purple-800">Decrease in Mass of Reactants:</strong> Suitable for reactions that release gas in an open system (conical flask on an electronic balance). The mass of the flask and its contents will decrease as the gas escapes.',
+                desc_precipitate: '<strong class="text-purple-800">Formation of Precipitate:</strong> For reactions producing an insoluble solid (e.g., Na₂S₂O₃ + H₂SO₄ ⟶ Na₂SO₄ + H₂O + SO₂ + S). The time taken for the sulphur precipitate to obscure an \'X\' mark under the flask is recorded. The rate of reaction is inversely proportional to time (1/time).',
+                // Section 3...
+                title_collision_theory: "3. Collision Theory",
+                p_collision_theory_1: "This theory explains how reactions occur at the particle level. It states that reactant particles are constantly moving and colliding with one another.",
+                term_effective_collision: "Effective Collision",
+                desc_effective_collision: "Only an effective collision will lead to the formation of products. For a collision to be effective, two conditions must be met:",
+                condition_energy: '<strong class="text-purple-800">Sufficient Energy:</strong> The colliding particles must possess kinetic energy equal to or greater than the <strong class="text-purple-800">activation energy (Ea)</strong>. Activation energy is the minimum energy required to start a reaction.',
+                condition_orientation: '<strong class="text-purple-800">Correct Orientation:</strong> The particles must collide in the correct orientation or direction so that old chemical bonds can be broken and new chemical bonds can be formed.',
+                p_collision_theory_2: 'The rate of reaction depends on the <strong class="text-purple-800">frequency of effective collisions</strong>. The higher the frequency of effective collisions, the higher the rate of reaction.',
+                // Section 4 - Factors...
+                title_factors: "4. Factors Affecting the Rate of Reaction",
+                subtitle_example: "Practical Example:",
+                subtitle_example_2: "Practical Example:",
+                subtitle_example_3: "Practical Example:",
+                subtitle_example_4: "Industrial Example:",
+                subtitle_example_5: "Practical Example:",
+                subtitle_graph: "Graph Analysis:",
+                subtitle_graph_2: "Graph Analysis:",
+                subtitle_graph_3: "Graph Analysis:",
+                subtitle_graph_4: "Graph Analysis:",
+                subtitle_graph_5: "Graph Analysis:",
+                factor_size: "Size of Reactant (Solid)",
+                relation_size: '<strong class="text-purple-900">Relationship:</strong> The smaller the size of the reactant, the larger the total surface area, thus the higher the rate of reaction.',
+                example_size: "Reaction between the same mass of calcium carbonate (marble chips) with excess hydrochloric acid.",
+                example_size_set_a: "<strong>Set A:</strong> Using marble chips.",
+                example_size_set_b: "<strong>Set B:</strong> Using marble powder.",
+                example_size_observation: "<strong>Observation:</strong> Gas effervescence is more vigorous, and the reaction finishes faster in Set B.",
+                example_size_explanation: "<strong>Explanation:</strong> Marble powder has a larger total surface area compared to marble chips. This exposes more CaCO₃ particles to collide with H⁺ ions from the acid. The frequency of collisions increases, leading to an increase in the frequency of effective collisions.",
+                graph_size_title: "Graph of CO₂ gas volume against time:",
+                graph_size_1: "Both curves start from the origin and flatten at the same maximum volume (as the mass of CaCO₃ is the same).",
+                graph_size_2: "The curve for marble powder is steeper, indicating a higher initial rate of reaction.",
+                graph_size_3: "The curve for marble powder reaches the maximum volume in a shorter time.",
+                factor_concentration: "Concentration (Solution)",
+                relation_concentration: '<strong class="text-purple-900">Relationship:</strong> The higher the concentration of the reactant, the higher the rate of reaction.',
+                example_concentration: "Reaction between sodium thiosulphate solution and sulphuric acid.",
+                example_concentration_set_a: "<strong>Set A:</strong> Using low concentration sodium thiosulphate solution.",
+                example_concentration_set_b: "<strong>Set B:</strong> Using high concentration sodium thiosulphate solution.",
+                example_concentration_observation: "<strong>Observation:</strong> The yellow sulphur precipitate forms faster in Set B, causing the 'X' mark under the flask to disappear more quickly.",
+                example_concentration_explanation: "<strong>Explanation:</strong> A higher concentration solution has more thiosulphate ions (S₂O₃²⁻) per unit volume. This increases the frequency of collisions between S₂O₃²⁻ ions and H⁺ ions. The frequency of effective collisions increases, thus the reaction rate increases.",
+                graph_concentration_title: "Graph of reaction rate (1/time) against concentration of sodium thiosulphate:",
+                graph_concentration_1: "A straight line passing through the origin is obtained.",
+                graph_concentration_2: "This shows that the rate of reaction is directly proportional to the concentration of the sodium thiosulphate solution.",
+                factor_temperature: "Temperature",
+                relation_temperature: '<strong class="text-purple-900">Relationship:</strong> The higher the temperature, the higher the rate of reaction.',
+                example_temperature: "The same reaction (sodium thiosulphate + sulphuric acid) is carried out at different temperatures.",
+                example_temperature_set_a: "<strong>Set A:</strong> Carried out at room temperature (e.g., 30 °C).",
+                example_temperature_set_b: "<strong>Set B:</strong> Carried out at a higher temperature (e.g., 50 °C).",
+                example_temperature_observation: "<strong>Observation:</strong> The yellow sulphur precipitate forms faster at a higher temperature.",
+                example_temperature_explanation: "<strong>Explanation:</strong> As temperature increases, the particles (ions) gain higher kinetic energy and move faster. This leads to two effects: (1) The frequency of collisions increases. (2) More importantly, a larger fraction of colliding particles possesses energy equal to or exceeding the activation energy. Both factors significantly increase the frequency of effective collisions.",
+                graph_temperature_title: "Graph of gas volume against time (for a gas-releasing reaction):",
+                graph_temperature_1: "The curve for the reaction at a higher temperature is steeper, indicating a higher initial rate of reaction.",
+                graph_temperature_2: "The curve at the higher temperature reaches the maximum volume in a shorter time.",
+                factor_pressure: "Pressure (Gas)",
+                relation_pressure: '<strong class="text-purple-900">Relationship:</strong> The higher the pressure of the gas, the higher the rate of reaction.',
+                example_pressure: "The Haber process, which is the synthesis of ammonia from nitrogen and hydrogen gas (N₂(g) + 3H₂(g) ⇌ 2NH₃(g)).",
+                example_pressure_1: "This process is carried out at very high pressure (e.g., 200 atmospheres).",
+                example_pressure_explanation: "<strong>Explanation:</strong> At high pressure, the volume is reduced, causing the nitrogen and hydrogen gas particles to become closer together. The number of particles per unit volume increases. This increases the frequency of collisions between gas particles, thereby increasing the frequency of effective collisions and the rate of ammonia production.",
+                graph_pressure_title: "Graph of percentage yield of ammonia against time:",
+                graph_pressure_1: "The curve for the reaction at high pressure is steeper than at low pressure.",
+                graph_pressure_2: "This indicates that ammonia is produced at a faster rate at high pressure.",
+                factor_catalyst: "Presence of a Catalyst",
+                relation_catalyst: '<strong class="text-purple-900">Relationship:</strong> The presence of a positive catalyst increases the rate of reaction.',
+                example_catalyst: "Decomposition of hydrogen peroxide (H₂O₂) solution.",
+                example_catalyst_set_a: "<strong>Set A:</strong> Hydrogen peroxide alone (very slow decomposition).",
+                example_catalyst_set_b: "<strong>Set B:</strong> Hydrogen peroxide with a small amount of manganese(IV) oxide powder, MnO₂ (acts as a catalyst).",
+                example_catalyst_observation: "<strong>Observation:</strong> Vigorous effervescence of oxygen gas occurs in Set B.",
+                example_catalyst_explanation: "<strong>Explanation:</strong> The catalyst MnO₂ provides an alternative reaction pathway with a lower activation energy (Ea). With a lower Ea, more colliding H₂O₂ particles have sufficient energy to decompose. This dramatically increases the frequency of effective collisions, thus increasing the rate of decomposition.",
+                graph_catalyst_title: "Energy profile diagram:",
+                graph_catalyst_1: "The catalysed pathway shows a lower activation energy 'hump' (Ea') compared to the uncatalysed pathway (Ea).",
+                graph_catalyst_2: "The energy of reactants and products is the same for both pathways, meaning the catalyst does not change the heat of reaction (ΔH).",
+                video_title: "Additional Reference Video",
+                // Applications Section
+                title_applications: "Daily Applications of Rate of Reaction",
+                app_cooking: "Cooking Food",
+                app_cooking_desc: "Food cooks faster at high temperatures because heat increases the kinetic energy of food particles, speeding up chemical reactions like protein denaturation. Using smaller pieces of food (increasing total surface area) also speeds up cooking.",
+                app_pressure_cooker: "Pressure Cooker",
+                app_pressure_cooker_desc: "A pressure cooker cooks food faster because the high pressure inside increases the boiling point of water (above 100°C). The combination of higher temperature and high pressure drastically increases the rate of cooking reactions.",
+                app_refrigerator: "Refrigerator",
+                app_refrigerator_desc: "Storing food at low temperatures in a refrigerator slows down the process of decay. Low temperatures reduce the kinetic energy of particles and the enzymatic activity of microorganisms, so the rate of spoilage reactions becomes very slow.",
+                app_catalytic_converter: "Catalytic Converter in Cars",
+                app_catalytic_converter_desc: "Vehicle exhausts contain a catalytic converter that uses metals like Platinum and Rhodium as catalysts. These catalysts speed up the conversion of harmful gases (carbon monoxide, nitrogen monoxide) into less harmful gases (carbon dioxide, nitrogen) before they are released into the air.",
+                app_industrial_processes: "Industrial Processes",
+                app_industrial_processes_desc: "Many industrial processes use the principles of reaction rates to maximize yield. For example, the <strong>Haber Process</strong> (ammonia production) and the <strong>Contact Process</strong> (sulphuric acid production) use catalysts, optimum temperature, and pressure to achieve high production rates and save costs.",
+                app_charcoal: "Burning Charcoal",
+                app_charcoal_desc: "When starting a barbecue, smaller pieces of charcoal will burn and start glowing faster than large lumps. This is because the larger total surface area allows oxygen to react more quickly.",
+                app_effervescent: "Effervescent Tablets",
+                app_effervescent_desc: "Medical tablets like Vitamin C or Panadol Actifast are designed to dissolve quickly in water. The reaction between citric acid and sodium bicarbonate in the tablet rapidly produces carbon dioxide bubbles, speeding up the dissolution of the medicine, making it ready to drink.",
+                app_washing: "Washing Clothes",
+                app_washing_desc: "Modern laundry detergents often contain enzymes (biological catalysts) that help break down stains like blood and oil. These enzymes work best at warm temperatures (around 40°C), not in water that is too hot or too cold. This is an application of optimum temperature for reaction rates.",
+                app_dust_explosion: "Dust Explosions",
+                app_dust_explosion_desc: "Very fine dust from combustible materials like flour, sugar, or sawdust has an extremely large total surface area. If a spark is present, the rate of the combustion reaction can become so fast that it causes a devastating explosion. This is a dangerous example of an uncontrolled rate of reaction.",
+                // Structured Questions Section
+                title_structured: "Structured Questions",
+                sq_title_1: "Question 1",
+                sq1_scenario: "An experiment was carried out to study the rate of reaction between 5g of excess calcium carbonate lumps and 50 cm³ of 1.0 mol dm⁻³ hydrochloric acid. The volume of carbon dioxide gas collected was recorded every 30 seconds. The results are shown in the table below.",
+                sq_table_time: "Time (s)",
+                sq_table_volume: "Volume of CO₂ (cm³)",
+                sq1_q_a: "a) Write a balanced chemical equation for this reaction.",
+                sq1_ans_a: "CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)",
+                sq1_q_b: "b) Calculate the average rate of reaction for the first 2 minutes.",
+                sq1_ans_b_1: "At time = 120 s, volume of CO₂ = 52.0 cm³.",
+                sq1_ans_b_2: "Average rate of reaction = 52.0 cm³ / 120 s = 0.433 cm³/s.",
+                sq1_q_c: "c) Why is the rate of reaction higher in the first 30 seconds compared to the last 30 seconds?",
+                sq1_ans_c: "At the beginning, the concentration of hydrochloric acid is at its highest. This causes a high frequency of collision between H⁺ ions and CaCO₃ particles, leading to a high frequency of effective collisions. As time passes, the acid concentration decreases, causing the reaction rate to slow down.",
+                sq1_q_d: "d) Suggest one way to increase the rate of reaction in this experiment.",
+                sq1_ans_d: "Use calcium carbonate powder instead of lumps OR Increase the concentration of hydrochloric acid OR Increase the temperature of the reaction.",
+                btn_show_answer: "Show Answer",
+                btn_show_answer_2: "Show Answer",
+                btn_show_answer_3: "Show Answer",
+                btn_show_answer_4: "Show Answer",
+                btn_hide_answer: "Hide Answer",
+
+                sq_title_2: "Question 2",
+                sq2_scenario: "Two experiments, I and II, were conducted to investigate the effect of concentration on the rate of reaction between zinc and sulphuric acid. The graph of hydrogen gas volume against time for both experiments is shown below.",
+                sq2_graph_placeholder: "[Graph shows two curves, I and II. Both start at (0,0). Curve I is steeper and finishes earlier at volume V. Curve II is less steep and finishes later at volume V/2.]",
+                sq2_q_a: "a) Which experiment has a higher rate of reaction? Explain your answer based on the graph.",
+                sq2_ans_a: "Experiment I. The gradient of curve I is steeper than curve II, indicating a higher reaction rate.",
+                sq2_q_b: "b) Compare the concentration of sulphuric acid used in Experiment I and Experiment II.",
+                sq2_ans_b: "The concentration of sulphuric acid in Experiment I is higher than in Experiment II.",
+                sq2_q_c: "c) Why is the final volume of gas collected in Experiment II half of that in Experiment I? Assume zinc is in excess.",
+                sq2_ans_c: "This is because the number of moles of sulphuric acid in Experiment II is half of that in Experiment I. Since sulphuric acid is the limiting reactant, it produces half the number of moles of hydrogen gas.",
+
+                sq_title_3: "Question 3",
+                sq3_scenario: "The decomposition of hydrogen peroxide, H₂O₂, into water and oxygen is very slow. When a small amount of manganese(IV) oxide powder is added, the reaction becomes very fast.",
+                sq3_q_a: "a) What is the role of manganese(IV) oxide in this reaction?",
+                sq3_ans_a: "It acts as a catalyst.",
+                sq3_q_b: "b) Explain how manganese(IV) oxide increases the rate of reaction using the Collision Theory.",
+                sq3_ans_b: "The catalyst provides an alternative reaction pathway with a lower activation energy. This allows more colliding H₂O₂ particles to have sufficient energy to overcome the new, lower activation energy barrier. As a result, the frequency of effective collisions increases, and the rate of reaction increases.",
+                sq3_q_c: "c) What will happen to the mass of manganese(IV) oxide at the end of the reaction?",
+                sq3_ans_c: "Its mass remains unchanged because a catalyst is not consumed in the reaction.",
+
+                sq_title_4: "Question 4",
+                sq4_scenario: "The diagram below shows the energy profile diagram for the reaction P + Q → R.",
+                sq4_graph_placeholder: "[Energy profile diagram for an exothermic reaction. Y-axis: Energy. X-axis: Reaction pathway. P+Q is at a higher energy level than R. There are two curves from P+Q to R. One with a higher peak (Ea) and another with a lower peak (Ea').]",
+                sq4_q_a: "a) Is this reaction exothermic or endothermic? Give a reason.",
+                sq4_ans_a: "Exothermic. Because the energy level of the product (R) is lower than the energy level of the reactants (P+Q), indicating that heat is released.",
+                sq4_q_b: "b) What do Ea and Ea' represent?",
+                sq4_ans_b: "Ea: Activation energy without a catalyst. Ea': Activation energy with a catalyst.",
+                sq4_q_c: "c) What is the effect of using a catalyst on the value of ΔH (heat of reaction)?",
+                sq4_ans_c: "No effect. A catalyst does not change the value of ΔH.",
+
+                sq_title_5: "Question 5",
+                sq5_scenario: "The Haber process is used to produce ammonia industrially. The reaction equation is: N₂(g) + 3H₂(g) ⇌ 2NH₃(g). The optimum conditions used are a temperature of 450°C, a pressure of 200 atm, and an iron powder catalyst.",
+                sq5_q_a: "a) Explain why high pressure is used in this process in terms of reaction rate.",
+                sq5_ans_a: "High pressure increases the number of nitrogen and hydrogen gas particles per unit volume. This increases the frequency of collisions between particles, and consequently, increases the frequency of effective collisions.",
+                sq5_q_b: "b) The forward reaction is exothermic. In theory, a low temperature would produce more ammonia. Why is a relatively high temperature (450°C) still used?",
+                sq5_ans_b: "Although a low temperature favours the production of products, it would cause the rate of reaction to be extremely slow. A temperature of 450°C is a compromise temperature that ensures a reasonably fast rate of reaction while still producing a viable percentage of ammonia.",
+
+                sq_title_6: "Question 6",
+                sq6_scenario: "A student observes that milk turns sour faster when left on a table compared to in a refrigerator. Explain this observation using the Collision Theory.",
+                sq6_q_a: "a) State the factor being investigated.",
+                sq6_ans_a: "Temperature.",
+                sq6_q_b: "b) Explain why milk turns sour more slowly in the refrigerator.",
+                sq6_ans_b_1: "1. The souring of milk is caused by chemical reactions carried out by bacteria.",
+                sq6_ans_b_2: "2. In a refrigerator, the temperature is low. The particles (and bacterial enzymes) have low kinetic energy and move slowly.",
+                sq6_ans_b_3: "3. This reduces the frequency of collisions and more importantly, very few collisions have energy exceeding the activation energy.",
+                sq6_ans_b_4: "4. Therefore, the frequency of effective collisions is low, and the rate of reaction (souring of milk) is slow.",
+
+                sq_title_7: "Question 7",
+                sq7_scenario: "The reaction between nitric acid and calcium carbonate can be represented by the following equation: 2HNO₃(aq) + CaCO₃(s) → Ca(NO₃)₂(aq) + H₂O(l) + CO₂(g). In an experiment, the mass of the conical flask and its contents was recorded over time. The initial mass was 150.0 g. The final mass after the reaction ended was 148.9 g.",
+                sq7_q_a: "a) Explain why there was a decrease in mass.",
+                sq7_ans_a: "The decrease in mass occurred because the carbon dioxide (CO₂) gas produced escaped from the open conical flask.",
+                sq7_q_b: "b) Calculate the mass of carbon dioxide gas that escaped.",
+                sq7_ans_b: "Mass of CO₂ = Initial mass - Final mass = 150.0 g - 148.9 g = 1.1 g.",
+                sq7_q_c: "c) Calculate the number of moles of carbon dioxide gas produced. [Relative atomic mass: C=12, O=16]",
+                sq7_ans_c_1: "Molar mass of CO₂ = 12 + 2(16) = 44 g/mol.",
+                sq7_ans_c_2: "Number of moles of CO₂ = Mass / Molar mass = 1.1 g / 44 g/mol = 0.025 mol.",
+
+                // Quiz UI...
+                quiz_selection_title: "Choose a Quiz",
+                quiz1_button: "Start Quiz 1: Basics",
+                quiz2_button: "Start Quiz 2: Application",
+                next_button: "Next",
+                results_title: "Quiz Results",
+                your_score: "Your Score:",
+                retry_button: "Retry",
+                feedback_excellent: "Excellent! You have a great understanding.",
+                feedback_good: "Good job! Keep up the effort.",
+                feedback_average: "Not bad. Revise more to understand better.",
+                feedback_retry: "Don't give up. Try again after revising the notes.",
+                quiz1_title: "Quiz 1: Basics",
+                quiz2_title: "Quiz 2: Application",
+                question_counter_text: "Question",
+                quiz1: [/* Quiz data */],
+                quiz2: [/* Quiz data */]
+            }
+        };
+
+        // Fill in the quiz data from the original file for both languages
+        translations.bm.quiz1 = [
+            { question: "Apakah definisi kadar tindak balas?", options: ["Perubahan isipadu per unit masa", "Perubahan kuantiti bahan atau hasil per unit masa", "Kelajuan tindak balas berlaku", "Masa yang diambil untuk tindak balas lengkap"], answer: 1 }, { question: "Antara berikut, yang manakah merupakan tindak balas yang perlahan?", options: ["Pembakaran mercun", "Pengaratan paku besi", "Peneutralan asid hidroklorik", "Pemendakan plumbum(II) iodida"], answer: 1 }, { question: "Apakah unit yang mungkin bagi kadar tindak balas jika isipadu gas diukur?", options: ["g s⁻¹", "mol dm⁻³ s⁻¹", "cm³ s⁻¹", "s⁻¹"], answer: 2 }, { question: "Manakah antara faktor berikut TIDAK mempengaruhi kadar tindak balas?", options: ["Suhu", "Warna bahan tindak balas", "Kepekatan", "Mangkin"], answer: 1 }, { question: "Mengapakah serbuk zink bertindak balas lebih cepat dengan asid berbanding ketulan zink?", options: ["Serbuk zink lebih tulen", "Serbuk zink mempunyai jisim lebih besar", "Serbuk zink mempunyai jumlah luas permukaan lebih besar", "Serbuk zink lebih reaktif"], answer: 2 }, { question: "Apakah kesan peningkatan suhu terhadap tenaga kinetik zarah?", options: ["Berkurang", "Tidak berubah", "Bertambah", "Menjadi sifar"], answer: 2 }, { question: "Fungsi mangkin dalam tindak balas kimia ialah...", options: ["Meningkatkan tenaga pengaktifan", "Menyediakan laluan alternatif dengan tenaga pengaktifan lebih rendah", "Menambah kuantiti hasil tindak balas", "Mengurangkan suhu tindak balas"], answer: 1 }, { question: "Dalam tindak balas antara kalsium karbonat dan asid hidroklorik, gas apakah yang terhasil?", options: ["Oksigen", "Hidrogen", "Karbon dioksida", "Klorin"], answer: 2 }, { question: "Semakin tinggi kepekatan larutan bahan tindak balas, ...", options: ["Semakin perlahan kadar tindak balas", "Semakin tinggi kadar tindak balas", "Kadar tindak balas tidak berubah", "Tindak balas tidak akan berlaku"], answer: 1 }, { question: "Apakah yang dimaksudkan dengan tenaga pengaktifan?", options: ["Tenaga yang dibebaskan semasa tindak balas", "Jumlah tenaga semua zarah", "Tenaga minimum yang diperlukan untuk memulakan tindak balas", "Tenaga kinetik purata zarah"], answer: 2 }, { question: "Peningkatan tekanan dalam tindak balas gas akan...", options: ["Mengurangkan frekuensi perlanggaran", "Meningkatkan isipadu bekas", "Meningkatkan frekuensi perlanggaran", "Tidak memberi kesan"], answer: 2 }, { question: "Manakah antara berikut BUKAN syarat untuk perlanggaran berkesan?", options: ["Zarah mesti berlanggar", "Zarah mesti mempunyai tenaga pengaktifan", "Zarah mesti mempunyai orientasi yang betul", "Zarah mesti bergerak sangat laju"], answer: 3 }, { question: "Bagaimanakah cara mengukur kadar tindak balas antara natrium tiosulfat dan asid sulfurik?", options: ["Mengukur isipadu gas", "Mengukur perubahan suhu", "Melihat pembentukan mendakan sulfur", "Mengukur pH larutan"], answer: 2 }, { question: "Mangkin yang digunakan dalam Proses Haber ialah...", options: ["Serbuk besi", "Vanadium(V) oksida", "Platinum", "Nikel"], answer: 0 }, { question: "Kadar tindak balas adalah paling tinggi pada...", options: ["Akhir tindak balas", "Pertengahan tindak balas", "Permulaan tindak balas", "Bila-bila masa sahaja"], answer: 2 }, { question: "Apakah yang berlaku kepada kepekatan bahan tindak balas sepanjang tindak balas?", options: ["Bertambah", "Berkurang", "Tidak berubah", "Bertambah kemudian berkurang"], answer: 1 }, { question: "Enzim dalam badan manusia bertindak sebagai...", options: ["Perencat", "Mangkin biologi", "Bahan tindak balas", "Hasil sampingan"], answer: 1 }, { question: "Penyimpanan makanan dalam peti sejuk melambatkan makanan daripada rosak kerana...", options: ["Suhu rendah meningkatkan tenaga pengaktifan", "Suhu rendah mengurangkan aktiviti bakteria", "Suhu rendah membunuh semua mikroorganisma", "Tiada oksigen dalam peti sejuk"], answer: 1 }, { question: "Graf manakah yang menunjukkan hubungan antara jumlah luas permukaan dan kadar tindak balas?", options: ["Garis lurus melalui asalan", "Lengkung menaik", "Lengkung menurun", "Garis lurus mendatar"], answer: 0 }, { question: "Apakah peranan orientasi dalam Teori Perlanggaran?", options: ["Menentukan kelajuan zarah", "Memastikan zarah berlanggar pada tapak aktif yang betul", "Menentukan suhu tindak balas", "Tidak mempunyai peranan"], answer: 1 }
+        ];
+        translations.bm.quiz2 = [
+            { question: "Menurut Teori Perlanggaran, apakah dua syarat utama untuk perlanggaran berkesan?", options: ["Tenaga tinggi & orientasi rawak", "Tenaga pengaktifan mencukupi & orientasi betul", "Suhu tinggi & kepekatan tinggi", "Perlanggaran kerap & isipadu kecil"], answer: 1 }, { question: "Dalam eksperimen mengkaji kesan suhu, pembolehubah manakah yang dimalarkan?", options: ["Suhu", "Masa tindak balas", "Isipadu gas terkumpul", "Kepekatan bahan tindak balas"], answer: 3 }, { question: "Satu eksperimen dijalankan antara 5g ketulan zink dengan asid hidroklorik berlebihan. Untuk meningkatkan kadar tindak balas, apakah yang perlu diubah?", options: ["Guna 10g ketulan zink", "Guna 5g serbuk zink", "Kurangkan suhu", "Tambah air kepada asid"], answer: 1 }, { question: "Graf isipadu gas melawan masa dilukis. Apakah yang diwakili oleh kecerunan graf?", options: ["Jumlah hasil", "Masa tindak balas", "Kadar tindak balas", "Tenaga pengaktifan"], answer: 2 }, { question: "Mengapakah kecerunan graf isipadu gas melawan masa berkurangan apabila masa bertambah?", options: ["Mangkin habis digunakan", "Suhu semakin menurun", "Kepekatan bahan tindak balas berkurangan", "Isipadu bekas bertambah"], answer: 2 }, { question: "Mangkin positif meningkatkan kadar tindak balas dengan...", options: ["Meningkatkan jumlah perlanggaran", "Meningkatkan tenaga kinetik zarah", "Menurunkan tenaga pengaktifan", "Meningkatkan suhu sistem"], answer: 2 }, { question: "Dalam Proses Sentuh untuk menghasilkan asid sulfurik, mangkin yang digunakan ialah...", options: ["Serbuk besi", "Platinum", "Vanadium(V) oksida", "Nikel"], answer: 2 }, { question: "Apabila suhu suatu tindak balas dinaikkan sebanyak 10°C, kadar tindak balas selalunya...", options: ["Berkurang separuh", "Tidak berubah", "Berganda dua", "Bertambah sedikit"], answer: 2 }, { question: "Tindak balas X + Y → Z mempunyai kadar yang tinggi pada suhu bilik. Ini bermakna...", options: ["Tenaga pengaktifan tindak balas adalah tinggi", "Tindak balas adalah endotermik", "Frekuensi perlanggaran berkesan adalah tinggi", "Zarah X dan Y tidak perlu berlanggar"], answer: 2 }, { question: "Dalam gambar rajah profil tenaga, apakah perbezaan antara tenaga bahan tindak balas dan keadaan peralihan?", options: ["Haba tindak balas (ΔH)", "Tenaga kinetik", "Tenaga pengaktifan (Ea)", "Tenaga dalaman"], answer: 2 }, { question: "Bagaimanakah mangkin mempengaruhi haba tindak balas (ΔH)?", options: ["Meningkatkannya", "Mengurangkannya", "Menjadikannya sifar", "Tidak mempengaruhinya"], answer: 3 }, { question: "Daging yang dipotong kecil masak lebih cepat berbanding seketul daging besar. Ini adalah analogi untuk faktor...", options: ["Suhu", "Kepekatan", "Mangkin", "Jumlah luas permukaan"], answer: 3 }, { question: "Mengapakah hospital menggunakan larutan hidrogen peroksida 30% untuk mencuci luka berbanding 3%?", options: ["Ia lebih murah", "Ia kurang menyakitkan", "Penguraiannya lebih cepat untuk membunuh kuman", "Warnanya lebih sesuai"], answer: 2 }, { question: "Jika tindak balas A + B → C adalah sifar pada mulanya dan kemudian kadar meningkat, ini mungkin disebabkan oleh...", options: ["Tindak balas adalah autokatalisis (hasil bertindak sebagai mangkin)", "Suhu menurun", "Tekanan berkurang", "Perencat ditambah"], answer: 0 }, { question: "Manakah antara berikut akan menghasilkan kadar tindak balas awal yang paling tinggi?", options: ["10cm³ asid sulfurik 0.1 mol dm⁻³ + serbuk zink", "10cm³ asid sulfurik 0.2 mol dm⁻³ + ketulan zink", "20cm³ asid sulfurik 0.1 mol dm⁻³ + serbuk zink", "10cm³ asid sulfurik 0.2 mol dm⁻³ + serbuk zink"], answer: 3 }, { question: "Apakah yang berlaku pada frekuensi perlanggaran dan frekuensi perlanggaran berkesan apabila suhu dinaikkan?", options: ["Kedua-duanya berkurang", "Frekuensi perlanggaran bertambah, frekuensi perlanggaran berkesan tidak berubah", "Kedua-duanya bertambah", "Frekuensi perlanggaran tidak berubah, frekuensi perlanggaran berkesan bertambah"], answer: 2 }, { question: "Perencat adalah bahan yang...", options: ["Mempercepatkan tindak balas", "Melambatkan tindak balas", "Tidak memberi kesan", "Bertindak sebagai bahan tindak balas"], answer: 1 }, { question: "Dalam pembuatan marjerin, proses penghidrogenan minyak sayuran menggunakan mangkin...", options: ["Besi", "Platinum", "Nikel", "Kuprum"], answer: 2 }, { question: "Tindak balas tamat apabila...", options: ["Kecerunan graf menjadi sifar", "Salah satu bahan tindak balas habis digunakan", "Tiada lagi perubahan yang dapat diperhatikan", "Semua di atas adalah benar"], answer: 3 }, { question: "Jika graf kepekatan hasil melawan masa dilukis, bentuknya adalah...", options: ["Lengkung menurun yang menjadi mendatar", "Lengkung menaik yang menjadi mendatar", "Garis lurus menurun", "Garis lurus menaik"], answer: 1 }
+        ];
+        translations.en.quiz1 = [
+            { question: "What is the definition of the rate of reaction?", options: ["Change in volume per unit time", "Change in quantity of reactants or products per unit time", "The speed at which a reaction occurs", "The time taken for a reaction to complete"], answer: 1 }, { question: "Which of the following is a slow reaction?", options: ["Explosion of a firecracker", "Rusting of an iron nail", "Neutralisation of hydrochloric acid", "Precipitation of lead(II) iodide"], answer: 1 }, { question: "What is a possible unit for the rate of reaction if the volume of gas is measured?", options: ["g s⁻¹", "mol dm⁻³ s⁻¹", "cm³ s⁻¹", "s⁻¹"], answer: 2 }, { question: "Which of the following factors does NOT affect the rate of reaction?", options: ["Temperature", "Colour of the reactant", "Concentration", "Catalyst"], answer: 1 }, { question: "Why does zinc powder react faster with acid than zinc granules?", options: ["Zinc powder is purer", "Zinc powder has a greater mass", "Zinc powder has a larger total surface area", "Zinc powder is more reactive"], answer: 2 }, { question: "What is the effect of increasing temperature on the kinetic energy of particles?", options: ["Decreases", "No change", "Increases", "Becomes zero"], answer: 2 }, { question: "The function of a catalyst in a chemical reaction is to...", options: ["Increase the activation energy", "Provide an alternative pathway with a lower activation energy", "Increase the quantity of products", "Decrease the reaction temperature"], answer: 1 }, { question: "In the reaction between calcium carbonate and hydrochloric acid, what gas is produced?", options: ["Oxygen", "Hydrogen", "Carbon dioxide", "Chlorine"], answer: 2 }, { question: "The higher the concentration of a reactant solution, ...", options: ["the slower the rate of reaction", "the higher the rate of reaction", "the rate of reaction does not change", "the reaction will not occur"], answer: 1 }, { question: "What is meant by activation energy?", options: ["Energy released during a reaction", "The total energy of all particles", "The minimum energy required to start a reaction", "The average kinetic energy of particles"], answer: 2 }, { question: "Increasing the pressure in a gaseous reaction will...", options: ["Decrease the frequency of collisions", "Increase the volume of the container", "Increase the frequency of collisions", "Have no effect"], answer: 2 }, { question: "Which of the following is NOT a condition for an effective collision?", options: ["Particles must collide", "Particles must have activation energy", "Particles must have the correct orientation", "Particles must move very fast"], answer: 3 }, { question: "How can the rate of reaction between sodium thiosulphate and sulphuric acid be measured?", options: ["Measure the volume of gas", "Measure the temperature change", "Observe the formation of sulphur precipitate", "Measure the pH of the solution"], answer: 2 }, { question: "The catalyst used in the Haber Process is...", options: ["Iron powder", "Vanadium(V) oxide", "Platinum", "Nickel"], answer: 0 }, { question: "The rate of reaction is highest at...", options: ["The end of the reaction", "The middle of the reaction", "The beginning of the reaction", "Any time"], answer: 2 }, { question: "What happens to the concentration of reactants throughout a reaction?", options: ["Increases", "Decreases", "Remains unchanged", "Increases then decreases"], answer: 1 }, { question: "Enzymes in the human body act as...", options: ["Inhibitors", "Biological catalysts", "Reactants", "By-products"], answer: 1 }, { question: "Storing food in a refrigerator slows down spoilage because...", options: ["Low temperature increases activation energy", "Low temperature reduces bacterial activity", "Low temperature kills all microorganisms", "There is no oxygen in the refrigerator"], answer: 1 }, { question: "Which graph shows the relationship between total surface area and the rate of reaction?", options: ["A straight line through the origin", "An increasing curve", "A decreasing curve", "A horizontal straight line"], answer: 0 }, { question: "What is the role of orientation in the Collision Theory?", options: ["It determines the speed of particles", "It ensures particles collide at the correct active sites", "It determines the reaction temperature", "It has no role"], answer: 1 }
+        ];
+        translations.en.quiz2 = [
+            { question: "According to the Collision Theory, what are the two main requirements for an effective collision?", options: ["High energy & random orientation", "Sufficient activation energy & correct orientation", "High temperature & high concentration", "Frequent collisions & small volume"], answer: 1 }, { question: "In an experiment to study the effect of temperature, which variable is kept constant?", options: ["Temperature", "Reaction time", "Volume of gas collected", "Concentration of reactants"], answer: 3 }, { question: "An experiment is carried out between 5g of zinc granules and excess hydrochloric acid. To increase the rate of reaction, what should be changed?", options: ["Use 10g of zinc granules", "Use 5g of zinc powder", "Decrease the temperature", "Add water to the acid"], answer: 1 }, { question: "A graph of gas volume against time is plotted. What does the gradient of the graph represent?", options: ["Total product", "Reaction time", "Rate of reaction", "Activation energy"], answer: 2 }, { question: "Why does the gradient of the graph of gas volume against time decrease as time increases?", options: ["The catalyst is used up", "The temperature is decreasing", "The concentration of reactants is decreasing", "The volume of the container is increasing"], answer: 2 }, { question: "A positive catalyst increases the rate of reaction by...", options: ["Increasing the total number of collisions", "Increasing the kinetic energy of particles", "Lowering the activation energy", "Increasing the system's temperature"], answer: 2 }, { question: "In the Contact Process to produce sulphuric acid, the catalyst used is...", options: ["Iron powder", "Platinum", "Vanadium(V) oxide", "Nickel"], answer: 2 }, { question: "When the temperature of a reaction is increased by 10°C, the rate of reaction usually...", options: ["Is halved", "Does not change", "Doubles", "Increases slightly"], answer: 2 }, { question: "The reaction X + Y → Z has a high rate at room temperature. This means that...", options: ["The activation energy of the reaction is high", "The reaction is endothermic", "The frequency of effective collisions is high", "Particles X and Y do not need to collide"], answer: 2 }, { question: "In an energy profile diagram, what is the difference between the energy of reactants and the transition state?", options: ["Heat of reaction (ΔH)", "Kinetic energy", "Activation energy (Ea)", "Internal energy"], answer: 2 }, { question: "How does a catalyst affect the heat of reaction (ΔH)?", options: ["Increases it", "Decreases it", "Makes it zero", "Does not affect it"], answer: 3 }, { question: "Meat cut into small pieces cooks faster than a large chunk of meat. This is an analogy for the factor of...", options: ["Temperature", "Concentration", "Catalyst", "Total surface area"], answer: 3 }, { question: "Why do hospitals use a 30% hydrogen peroxide solution to clean wounds instead of 3%?", options: ["It is cheaper", "It is less painful", "Its decomposition is faster to kill germs", "Its colour is more suitable"], answer: 2 }, { question: "If the rate of reaction A + B → C is zero initially and then increases, this may be due to...", options: ["The reaction is autocatalytic (a product acts as a catalyst)", "The temperature decreases", "The pressure decreases", "An inhibitor is added"], answer: 0 }, { question: "Which of the following will produce the highest initial rate of reaction?", options: ["10cm³ of 0.1 mol dm⁻³ sulphuric acid + zinc powder", "10cm³ of 0.2 mol dm⁻³ sulphuric acid + zinc granules", "20cm³ of 0.1 mol dm⁻³ sulphuric acid + zinc powder", "10cm³ of 0.2 mol dm⁻³ sulphuric acid + zinc powder"], answer: 3 }, { question: "What happens to the frequency of collisions and the frequency of effective collisions when the temperature is increased?", options: ["Both decrease", "Frequency of collisions increases, frequency of effective collisions is unchanged", "Both increase", "Frequency of collisions is unchanged, frequency of effective collisions increases"], answer: 2 }, { question: "An inhibitor is a substance that...", options: ["Speeds up a reaction", "Slows down a reaction", "Has no effect", "Acts as a reactant"], answer: 1 }, { question: "In the manufacture of margarine, the hydrogenation of vegetable oils uses which catalyst?", options: ["Iron", "Platinum", "Nickel", "Copper"], answer: 2 }, { question: "A reaction is complete when...", options: ["The gradient of the graph becomes zero", "One of the reactants is completely used up", "No more observable changes occur", "All of the above are true"], answer: 3 }, { question: "If a graph of product concentration against time is plotted, its shape is...", options: ["A decreasing curve that becomes horizontal", "An increasing curve that becomes horizontal", "A decreasing straight line", "An increasing straight line"], answer: 1 }
+        ];
+
+        // --- Elemen DOM ---
+        const navLinks = document.querySelectorAll('.nav-link');
+        const views = {
+            'nav-nota': document.getElementById('main-content'),
+            'nav-aplikasi': document.getElementById('aplikasi-content'),
+            'nav-struktur': document.getElementById('struktur-content'),
+            'nav-kuiz': document.getElementById('quiz-selection'),
+        };
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        
+        const startQuiz1Btn = document.getElementById('start-quiz-1');
+        const startQuiz2Btn = document.getElementById('start-quiz-2');
+
+        const quizTitle = document.getElementById('quiz-title');
+        const questionCounter = document.getElementById('question-counter');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        
+        const scoreText = document.getElementById('score-text');
+        const feedbackText = document.getElementById('feedback-text');
+        const retryBtn = document.getElementById('retry-btn');
+        const langToggleBtn = document.getElementById('lang-toggle');
+        const toggleAnswerBtns = document.querySelectorAll('.toggle-answer-btn');
+
+        
+        // --- State ---
+        let currentLang = 'bm'; // Default language
+        let currentQuizId = '';
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let shuffledQuestions = [];
+
+        // --- Functions ---
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            langToggleBtn.innerText = lang === 'bm' ? 'English' : 'Bahasa Malaysia';
+        }
+        
+        function showView(targetId) {
+            Object.values(views).forEach(view => view.classList.remove('active-view'));
+            quizContainer.classList.remove('active-view');
+            resultsContainer.classList.remove('active-view');
+
+            if(views[targetId]) {
+                 views[targetId].classList.add('active-view');
+            } else if (targetId === 'quiz-container') {
+                quizContainer.classList.add('active-view');
+            } else if (targetId === 'results-container') {
+                resultsContainer.classList.add('active-view');
+            }
+
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+                link.classList.add('inactive-link');
+                if (link.id === targetId) {
+                    link.classList.add('active-link');
+                    link.classList.remove('inactive-link');
+                }
+            });
+        }
+
+        function shuffleArray(array) {
+            return array.sort(() => Math.random() - 0.5);
+        }
+
+        function startQuiz(quizId) {
+            currentQuizId = quizId;
+            const quizData = translations[currentLang][quizId];
+            quizTitle.innerText = translations[currentLang][`${quizId}_title`];
+            currentQuestionIndex = 0;
+            score = 0;
+            shuffledQuestions = shuffleArray([...quizData]);
+            showView('quiz-container');
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            nextBtn.style.display = 'none';
+            optionsContainer.classList.remove('disabled');
+
+            const question = shuffledQuestions[currentQuestionIndex];
+            
+            const optionsWithIndex = question.options.map((option, index) => ({ text: option, originalIndex: index }));
+            const shuffledOptions = shuffleArray(optionsWithIndex);
+
+            questionText.innerText = question.question;
+            questionCounter.innerText = `${translations[currentLang].question_counter_text} ${currentQuestionIndex + 1} / ${shuffledQuestions.length}`;
+            progressBar.style.width = `${((currentQuestionIndex + 1) / shuffledQuestions.length) * 100}%`;
+
+            optionsContainer.innerHTML = '';
+            shuffledOptions.forEach(option => {
+                const button = document.createElement('button');
+                button.innerText = option.text;
+                button.classList.add('option-btn', 'p-4', 'border-2', 'border-purple-200', 'rounded-lg', 'text-left', 'hover:bg-purple-100', 'hover:border-purple-400');
+                button.dataset.correct = (option.originalIndex === question.answer);
+                button.addEventListener('click', selectAnswer);
+                optionsContainer.appendChild(button);
+            });
+        }
+        
+        function selectAnswer(e) {
+            const selectedBtn = e.target;
+            const isCorrect = selectedBtn.dataset.correct === 'true';
+
+            if (isCorrect) {
+                score++;
+                selectedBtn.classList.add('correct');
+            } else {
+                selectedBtn.classList.add('incorrect');
+            }
+            
+            Array.from(optionsContainer.children).forEach(btn => {
+                if (btn.dataset.correct === 'true') {
+                    btn.classList.add('correct');
+                }
+            });
+            
+            optionsContainer.classList.add('disabled');
+            nextBtn.style.display = 'inline-block';
+        }
+
+        function showNextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < shuffledQuestions.length) {
+                displayQuestion();
+            } else {
+                showResults();
+            }
+        }
+        
+        function showResults() {
+            showView('results-container');
+            scoreText.innerText = `${score} / ${shuffledQuestions.length}`;
+            
+            const percentage = (score / shuffledQuestions.length) * 100;
+            let feedbackKey = '';
+            if (percentage >= 80) {
+                feedbackKey = 'feedback_excellent';
+            } else if (percentage >= 60) {
+                feedbackKey = 'feedback_good';
+            } else if (percentage >= 40) {
+                feedbackKey = 'feedback_average';
+            } else {
+                feedbackKey = 'feedback_retry';
+            }
+            feedbackText.innerText = translations[currentLang][feedbackKey];
+        }
+
+        // --- Event Listeners ---
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showView(e.target.id);
+            });
+        });
+
+        startQuiz1Btn.addEventListener('click', () => startQuiz('quiz1'));
+        startQuiz2Btn.addEventListener('click', () => startQuiz('quiz2'));
+        nextBtn.addEventListener('click', showNextQuestion);
+        retryBtn.addEventListener('click', () => showView('nav-kuiz'));
+        langToggleBtn.addEventListener('click', () => {
+            const newLang = currentLang === 'bm' ? 'en' : 'bm';
+            changeLanguage(newLang);
+        });
+
+        toggleAnswerBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const answerId = btn.dataset.target;
+                const answerEl = document.getElementById(answerId);
+                const isVisible = answerEl.style.display === 'block';
+                answerEl.style.display = isVisible ? 'none' : 'block';
+                btn.dataset.key = isVisible ? 'btn_show_answer' : 'btn_hide_answer';
+                // We need to call changeLanguage to update just this one button's text
+                btn.innerText = translations[currentLang][btn.dataset.key];
+            });
+        });
+        
+        // --- Initial Load ---
+        showView('nav-nota');
+        changeLanguage(currentLang); // Set initial language
+    </script>
+</body>
+</html>
+
